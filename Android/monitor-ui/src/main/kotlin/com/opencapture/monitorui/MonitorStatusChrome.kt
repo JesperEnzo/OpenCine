@@ -112,7 +112,7 @@ fun MonitorStatusChrome(layout: MonitorFieldLayout, status: MonitorStatusPresent
             Row(Modifier.fillMaxSize(), verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(if (corner != null) MonitorStatusCorner.LEADING_GAP.dp else 24.dp)) {
                 FlowRow(Modifier.weight(1f).monitorReadoutShadow(), horizontalArrangement = Arrangement.spacedBy(24.dp),
-                    verticalArrangement = Arrangement.spacedBy(6.dp)) { storage(); format(); color(); mode() }
+                    verticalArrangement = Arrangement.spacedBy(6.dp)) { link(); storage(); format(); color(); mode() }
                 Row(Modifier.padding(end = MonitorLayoutPolicy.recordingReadoutTrailingInset(layout.status.maxX, layout.picture.maxX).dp),
                     verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     if (showsRecording || showsTimecode) Row(Modifier.monitorReadoutShadow(),

@@ -145,9 +145,9 @@ public data class MonitorDisplayChrome(
         public val liveDefaults: MonitorDisplayChrome = MonitorDisplayChrome()
         public val cleanDefaults: MonitorDisplayChrome =
             MonitorDisplayChrome(
-                statusBar = false,
+                statusBar = true,
                 toolBar = false,
-                cameraValues = false,
+                cameraValues = true,
                 lockButton = false,
                 batteries = true,
                 recReadout = true,

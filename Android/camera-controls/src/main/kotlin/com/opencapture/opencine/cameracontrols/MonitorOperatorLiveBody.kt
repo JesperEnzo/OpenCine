@@ -541,8 +541,15 @@ internal fun <K, S, M, N> MonitorOperatorLiveComposition(
                     }
                 }, color = { if (!inline) shownColor?.let { Readout(it) } },
                 mode = { modeShown?.let { Readout(it, accent = it.id == plan.accented) } },
-                link = { MonitorTelemetry(status.signalBars, status.fps, emptyList(), horizontal = true,
-                    showsLink = linkMounted && !clean, showsPower = false, metrics = telemetryMetrics) },
+                link = {
+                    if (clean) {
+                        // Clean status row leading cluster: signal, phone battery, camera battery.
+                        MonitorTelemetry(status.signalBars, status.fps, power.map {
+                            MonitorTelemetryPower(it.camera, it.percent, it.charging, it.bars, it.barCount,
+                                it.warning, it.exhausted, it.externalPower)
+                        }, horizontal = true, metrics = telemetryMetrics, showsLink = linkMounted)
+                    }
+                },
                 corner = if (cornerReadouts.isEmpty()) null else { {
                     com.opencapture.opencine.appkit.MonitorOperatorCaptureCorner(captureInputs, cornerReadouts,
                         control, state, source, enabled = interactive && !assistInspectorPresented,
@@ -551,16 +558,23 @@ internal fun <K, S, M, N> MonitorOperatorLiveComposition(
                 } })
             }
         }, power = {
-            TelemetryPower()
+            // In clean the telemetry pills (signal, phone and camera battery) ride the top status row;
+            // the standalone telemetry slot is retired there to avoid a duplicate.
+            if (!clean) TelemetryPower()
         }, capture = { accepts ->
             com.opencapture.opencine.appkit.MonitorOperatorCaptureStrip(captureInputs, control, state, source,
                 enabled = accepts && interactive, commandEnabled = !readOnly,
                 currentSource = ::currentSource, layout = layout, modifier = edit(sections.capture),
                 onCaptureFrame = onCaptureFrame, excluded = cornerKeys)
         }, system = { accepts ->
-            MonitorSystemControls(layout, MonitorSystemControlsVisibility(sections.lock in mounted || locked || returnToStage != null,
+            val systemVisibility = MonitorSystemControlsVisibility(sections.lock in mounted || locked || returnToStage != null,
                 sections.settings in mounted, sections.media in mounted, sections.record in mounted, sections.display == null || sections.display in mounted)
-                .resolved(locked, control.isRecording, borrowed),
+                .resolved(locked, control.isRecording, borrowed)
+            // Clean keeps only the record button on the bottom strip; lock, settings, media and the
+            // DISP rail control are retired so the feed stays unobstructed.
+            val cleanVisibility = if (clean) systemVisibility.copy(lock = false, settings = false, media = false, display = false)
+            else systemVisibility
+            MonitorSystemControls(layout, cleanVisibility,
                 capturePresented = panel != null || state.preview != null,
                 navigationHidden = state.preview != null || (panel != null && !layout.portrait), interactive = accepts,
                 lock = { enabled ->
