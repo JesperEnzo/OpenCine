@@ -4,18 +4,18 @@ package com.opencapture.opencine.cameracontrols
 public object MonitorSettingsCopy {
     /** The Feed Upscaler help on the Link tab's Processing card, in every app (A2-78). */
     public const val feedUpscaler: String =
-        "How the live-view frame is enlarged to fill the panel. The camera sends far fewer pixels than the panel has, so something always does this. Off is a plain sample, Fast is a fixed sharpening kernel, and Quality is the OS spatial upscaler.\n\nAI is different in kind: it is a machine-learning model that INFERS detail the camera never captured. It gives the sharpest-looking picture, but the fine texture it adds is invented (plausible rather than real), so it can suggest crispness the lens did not record. Judge critical focus on Quality or Fast, and treat AI as a viewing aid rather than evidence.\n\nOnly the options this device supports are shown."
+        "监看画面如何放大填满面板。相机送出的像素远少于面板，因此总有环节在做放大。关闭为直接采样，快速为固定锐化内核，质量为系统空间放大器。\n\nAI 性质不同：它是机器学习模型，会推断相机并未拍到的细节。画面看起来最锐利，但添加的细微纹理是生成的（看似合理而非真实），可能呈现镜头并未记录的清晰度。关键对焦判断请用质量或快速，把 AI 仅视为观看辅助而非依据。\n\n仅显示本机支持的选项。"
 
     public const val keepScreenAwake: String =
-        "Keeps the screen awake while this app is active. Turn off to use the device's normal auto-lock setting. The system may still dim the screen when the device is hot."
+        "应用处于活动状态时保持屏幕常亮。关闭则使用设备默认的自动锁屏。设备过热时系统仍可能调暗屏幕。"
 
     /** The REC border switch's help (Settings > Display). Swift `MonitorSettingsCopy.recordingBorder`. */
     public const val recordingBorder: String =
-        "A red frame around the screen while the camera records, readable from across the set. Display only."
+        "录制时在屏幕四周显示红色边框，隔场可见。仅显示。"
 
     /** The device battery switch's help (Settings > Display). Swift `MonitorSettingsCopy.deviceBattery`. */
     public const val deviceBattery: String =
-        "This phone's or tablet's own battery beside the camera's, since the system status bar is hidden on the monitor. Off keeps only the camera battery."
+        "在相机电量旁显示本机（手机 / 平板）电量，因为监看时系统状态栏被隐藏。关闭则只显示相机电量。"
 
     /**
      * Automatic reports, one disclosure on every platform (A2-37). It states what the shared
@@ -23,14 +23,14 @@ public object MonitorSettingsCopy {
      * images, footage or location.
      */
     public const val automaticReports: String =
-        "Optional: send crash, hang, live-feed reports and session health counts to OpenCapture through Sentry. Off by default. Turn off anytime without losing app features. Uploads wait until you leave camera Wi-Fi. Automatic reports exclude all images. No footage or GPS location. Sentry receives the connection IP. See Reporting Privacy below."
+        "可选：通过 Sentry 向 OpenCapture 发送崩溃、卡死、监看上报与会话健康计数。默认关闭。可随时关闭，不影响应用功能。上传在离开相机 Wi-Fi 后进行。自动上报不含任何图像，不含素材或 GPS 位置。Sentry 会收到连接 IP。详见下方上报隐私。"
 
     /**
      * Shown in place of the false colour and zebra settings while the camera has not named its colour
      * curve (product ruling 2026-10-16). Swift twin: `MonitorSettingsCopy.sourceCurveUnknown`.
      */
     public const val sourceCurveUnknown: String =
-        "Waiting for the camera to report its color curve. False color, zebra and LUT exposure return on their own once it does."
+        "等待相机上报色彩曲线。收到后伪色、斑马线与 LUT 曝光会自行恢复。"
 
     /**
      * The reliability-report paragraph of every app's bundled privacy text, the same facts as the

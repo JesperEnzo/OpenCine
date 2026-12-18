@@ -92,7 +92,7 @@ object MonitorGuideCustomRatio {
     const val MIN: Double = 0.25
     const val MAX: Double = 4.0
     const val STANDARD: Double = 1.90
-    const val HELP: String = "Type w:h or a decimal, from 0.25 to 4.0."
+    const val HELP: String = "输入 w:h 或小数，范围 0.25 到 4.0。"
 
     /** The ratio [text] names, or null when it is not a number, not a ratio, or out of range. */
     fun parse(text: String): Double? {
@@ -172,10 +172,10 @@ class MonitorGuideStyle(
         const val STANDARD_MASK_OPACITY: Int = 50
         const val STANDARD_FRAME_SCALE: Int = 100
         val STANDARD: MonitorGuideStyle = MonitorGuideStyle()
-        const val OPACITY_HELP: String = "Fades the grid, crosshair, frame lines and safe areas together."
-        const val MASK_OPACITY_HELP: String = "How dark the picture outside the frame lines turns."
+        const val OPACITY_HELP: String = "统一调整网格、十字准线、画幅线与安全区的透明度。"
+        const val MASK_OPACITY_HELP: String = "画幅线外画面压暗的程度。"
         const val FRAME_SCALE_HELP: String =
-            "Shrinks every frame line about the centre, for stabilization or extraction margins."
+            "围绕中心缩小所有画幅线，用于稳定构图或预留裁切边距。"
 
         fun label(percent: Int): String = "$percent%"
 
@@ -269,7 +269,7 @@ object MonitorCrosshairGeometry {
     const val ARM_LENGTH_DP = 40f
     const val STROKE_WIDTH_DP = 1.4f
     const val OPACITY = 0.65f
-    const val HELP = "Tap the toolbar button to show or hide the centre crosshair."
+    const val HELP = "点按工具栏按钮显示或隐藏中心十字准线。"
 }
 
 /** One safe area drawn inside every frame line. */
@@ -336,7 +336,7 @@ data class MonitorGuideSafeAreas(
                     else areas.titlePercent,
             )
         val STANDARD: MonitorGuideSafeAreas = MonitorGuideSafeAreas()
-        const val SIZE_HELP: String = "Share of the frame line's width and height, from 50% to 99%."
+        const val SIZE_HELP: String = "占画幅线宽高的比例，范围 50% 到 99%。"
 
         fun label(percent: Int): String = "$percent%"
 

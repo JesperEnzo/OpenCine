@@ -112,60 +112,59 @@ fun formatAppVersion(versionName: String, versionCode: Long): String = "$version
 @Suppress("PropertyName")
 open class OperatorHelpCopy(appName: String) {
     val CURRENT_TRANSPORT =
-        "Pocket uses Bluetooth to pair, then the camera's own Wi-Fi for HEVC. USB-C, hotspot, and HDMI capture are not in this build."
-    val PHASE = "Where the BLE → Wi-Fi → datalink handshake is right now."
+        "Pocket 通过蓝牙配对，随后用相机自身 Wi-Fi 传输 HEVC。本版本不含 USB-C、热点与 HDMI 采集。"
+    val PHASE = "BLE → Wi-Fi → 数据链路握手当前所处阶段。"
     val CAMERA_WIFI =
-        "SSID joined for this session. The password stays in the Android Keystore on this phone."
+        "本次会话加入的 SSID。密码保存在本机 Android 密钥库。"
     val SAVED_CAMERAS =
-        "Pair from the home list. Settings does not start a new pair. That stays on Your cameras."
-    val EDIT_VIEW = "Opens the monitor with an eye on each element you can show or hide."
+        "从首页列表配对。设置内不会发起新配对，配对在“你的相机”中完成。"
+    val EDIT_VIEW = "打开监看界面，逐项查看可显示 / 隐藏的元素。"
     val FRAME_IO =
-        "Sign in to upload clips from the share popup. Frame.io needs the internet, so the phone hops off the camera Wi‑Fi for the upload."
-    val RECORD_CONFIRMATION = "Ask before starting or stopping recording to prevent mistaps."
+        "登录后从分享弹窗上传片段。Frame.io 需要联网，因此上传时手机会断开相机 Wi-Fi。"
+    val RECORD_CONFIRMATION = "开始或停止录制前先确认，防止误触。"
     val SHOOTING_MODE =
-        "Switch the camera between Video, Photo and the time-based modes. The camera reports " +
-            "the mode back, so this follows a change made on the body itself."
+        "在视频、照片及延时类模式间切换。相机会回传模式状态，因此机身本地改动也会同步显示。"
     val HAPTICS =
-        "Short confirmation pulses for switches, settings, and gimbal limits. A connected controller also rumbles at a stop."
+        "开关、设置与云台限位时的短促确认震动。连接的遥控器在停止时也会震动。"
     val JOYSTICK_SENSITIVITY =
-        "How far a stick throw moves the gimbal, on-screen or with a connected game controller. Small throws crawl; full throw is fastest. 4 is the captured feel. 5 reaches full speed sooner; 1 is the slowest."
+        "摇杆行程对应云台移动幅度，含屏幕摇杆与连接的游戏遥控器。小行程慢速；满行程最快。4 为采集手感，5 更早达到全速，1 最慢。"
     val VIRTUAL_JOYSTICK_SIZE =
-        "How large the on-screen stick is. Medium is the default. Large is easier to grab; Small keeps more of the picture clear."
+        "屏幕摇杆大小。默认为中。大更容易抓取；小保留更多画面。"
     val VIRTUAL_JOYSTICK_INVERT_PAN =
-        "Reverse left and right on the on-screen stick. Off is the default. A game controller is unchanged."
+        "翻转屏幕摇杆左右。默认关闭。游戏遥控器不受影响。"
     val VIRTUAL_JOYSTICK_INVERT_TILT =
-        "Reverse up and down on the on-screen stick. Off is the default. A game controller is unchanged."
+        "翻转屏幕摇杆上下。默认关闭。游戏遥控器不受影响。"
     val VIRTUAL_JOYSTICK_DEADZONE =
-        "Ignore small movements near the center. The default is 8%. Increase it to make the center less sensitive."
+        "忽略中心附近的微小移动。默认 8%；调高可降低中心灵敏度。"
     val VIRTUAL_JOYSTICK_RESPONSE =
-        "Standard keeps the current feel. Linear responds evenly. Fine makes small movements gentler."
+        "标准保留当前手感；线性响应均匀；精细让小位移更平缓。"
     val GIMBAL_JOYSTICK =
-        "Which analog stick pans and tilts. Left is the default. The other stick does not move the gimbal."
+        "用哪个模拟摇杆控制左右与俯仰。默认左摇杆；另一摇杆不移动云台。"
     val GAMEPAD =
-        "A connected game controller. The selected gimbal joystick pans and tilts. Cross/A records. Circle/B recenters. Square/X is rotate-180. Triangle/Y tracks a face. L1/R1 jump zoom out/in. L2/R2 hold-to-zoom (deeper is faster). D-pad up/down ISO, left/right shutter. Unplug rests the stick. On-screen stick wins while you hold it."
+        "已连接的游戏遥控器。所选云台摇杆控制左右与俯仰。Cross/A 录制，Circle/B 回中，Square/X 旋转 180°，Triangle/Y 人脸追踪。L1/R1 快速缩放出 / 入，L2/R2 按住缩放（越深越快）。方向键上下调 ISO，左右调快门。拔线后摇杆回到静置；按住屏幕摇杆时以屏幕摇杆为准。"
     val KEEP_SCREEN_AWAKE =
         MonitorSettingsCopy.keepScreenAwake
     val HDR_DISPLAY =
-        "Outdoor panel brightness, not a grade. WAVE, HISTO, PARADE, VECTOR, zebras and false color still read the decoded camera signal, so judge exposure there, not from how bright the picture looks. Screen recording drops back to a normal SDR picture so the file is not HDR-boosted. This is not the camera's HDR/HLG color mode. Off by default."
-    val THEME = "Charcoal field-monitor chrome with Sky Blue accents, tuned for low reflection on set."
-    val SUPPORT = "Connection, live view, controls, and troubleshooting."
-    val REPORT = "Opens a public issue form on GitHub for this project."
+        "户外面板亮度，并非调色。WAVE、HISTO、PARADE、VECTOR、斑马线与伪色读取的仍是解码后的相机信号，请以这些为准判断曝光，而非画面观感亮度。屏幕录制会回到普通 SDR 画面，避免文件被 HDR 提亮。这不是相机的 HDR/HLG 色彩模式。默认关闭。"
+    val THEME = "炭黑现场监看风格，天蓝点缀，为现场低反光调校。"
+    val SUPPORT = "连接、监看、控制与故障排查。"
+    val REPORT = "在本项目的 GitHub 上打开公开 issue 表单。"
     val REPORT_PROBLEM =
-        "Tell us what happened. Technical details stay off unless you include them. You can attach up to three photos. Sending does not turn on automatic reports."
+        "说明发生的情况。技术细节默认不上传，除非你一并附上。最多可附三张照片。发送不会开启自动上报。"
     val RELIABILITY_REPORTS = MonitorSettingsCopy.automaticReports
     val RELIABILITY_UNAVAILABLE =
-        "This build cannot send automatic reports. You can still share or delete reports stored on this phone."
-    val FEATURE = "Start an idea in this project's feature-request discussion."
+        "本版本无法发送自动上报。仍可分享或删除本机存储的上报。"
+    val FEATURE = "在本项目的功能建议讨论中发起新想法。"
     val SOURCE =
-        "View the $appName project on GitHub. Opening this may leave the camera Wi-Fi if that is the only network."
-    val LINK_HEALTH = "How healthy the camera link is right now: delivery, not radio RSSI."
+        "在 GitHub 上查看 $appName 项目。若相机 Wi-Fi 是唯一网络，打开时可能会断开它。"
+    val LINK_HEALTH = "当前相机链路健康度：指投递质量，而非无线电 RSSI。"
     val CLEAR_CACHE =
-        "Removes cached clips, thumbnails and camera indexes for every camera. Cameras reload their library when connected."
-    val LUT_LOOK = "Looks apply on this phone. The file on the camera is unchanged."
-    val APP_VERSION = "Current $appName build from the native project metadata."
-    val LOCAL_CACHE = "Cached clips, thumbnails and camera indexes for every camera on this phone."
+        "清除所有相机的缓存片段、缩略图与相机索引。相机重连时会重新加载素材库。"
+    val LUT_LOOK = "调色在本机应用，相机上的文件不变。"
+    val APP_VERSION = "来自原生项目元数据的当前 $appName 构建版本。"
+    val LOCAL_CACHE = "本机上所有相机的缓存片段、缩略图与相机索引。"
     val CACHE_FULL_RESOLUTION =
-        "Download the original camera file when you open a clip. Off keeps only the 720p proxy to save space. Share needs the original, so connect the camera if it is not cached."
+        "打开片段时下载相机原始文件。关闭则仅保留 720p 代理以节省空间。分享需要原始文件，若未缓存请连接相机。"
     val FEED_UPSCALER = MonitorSettingsCopy.feedUpscaler
     val FALSE_COLOR_SCALE =
         "The camera color mode selects D-Log, D-Log2, Rec.709, or HLG automatically. " +
