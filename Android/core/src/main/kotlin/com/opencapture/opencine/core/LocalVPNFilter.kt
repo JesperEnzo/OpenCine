@@ -11,12 +11,12 @@ public object LocalVPNFilter {
     public const val LIVE_HINT_DELAY_MS: Long = 8_000L
 
     public const val WIZARD_BANNER: String =
-        "Pause VPNs and ad blockers, or exclude this app. They can block the camera live feed."
+        "请暂停 VPN 与广告拦截，或将本应用加入排除名单，否则可能拦截相机实时画面。"
 
     public const val LIVE_HINT: String =
-        "A VPN or ad blocker may be blocking the live feed. Pause it, or exclude this app, then try again."
+        "VPN 或广告拦截可能正在拦截实时画面，请暂停或将本应用加入排除名单后重试。"
 
-    public const val JOIN_WIFI_PHONE_STEP: String = "Pause VPNs and ad blockers, or exclude this app"
+    public const val JOIN_WIFI_PHONE_STEP: String = "请暂停 VPN 与广告拦截，或将本应用加入排除名单"
 
     public fun shouldHintOnLiveWait(
         vpnActive: Boolean,
