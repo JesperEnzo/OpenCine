@@ -5544,6 +5544,26 @@ class PocketCameraSession(
         markFocus(x, y)
     }
 
+    /**
+     * Re-run AF at the currently selected focus point without moving it back to the centre.
+     * The half-shutter press keeps whatever tap/face point was chosen before; it only re-focuses.
+     */
+    fun refocus() {
+        if (!supportsTapFocus) return
+        val (nx, ny) = _focusPoint.value
+        lastTapFocusAt = SystemClock.elapsedRealtime()
+        val dl = datalink ?: return
+        dl.sendDuml(0x02, 0x22, byteArrayOf(0x02))
+        val xy = "$nx\u001f$ny"
+        scope.launch {
+            val focused =
+                sendKind(DjiNative.CMD_TAP_FOCUS_POINT, xy, "Focus region", timeoutMs = 800)
+            if (!focused) return@launch
+            sendKind(DjiNative.CMD_TAP_FOCUS_HINT, null, "AE hint", timeoutMs = 800)
+            sendKind(DjiNative.CMD_TAP_FOCUS_COMMIT, xy, "Focus", timeoutMs = 800)
+        }
+    }
+
     private fun markFocus(x: Float, y: Float) {
         if (!supportsTapFocus) return
         cancelTracking(sendClear = isTrackingActive)
