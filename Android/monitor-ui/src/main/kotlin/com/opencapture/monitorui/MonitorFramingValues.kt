@@ -275,10 +275,10 @@ object MonitorCrosshairGeometry {
 /** One safe area drawn inside every frame line. */
 enum class MonitorGuideSafeAreaKind(val title: String, val help: String) {
     ACTION(
-        "Action safe",
-        "A dashed line inside each frame line. Keep the action inside it to leave room to stabilize or reframe.",
+        "动作安全区",
+        "每条画幅线内的虚线。将动作主体保持在内，为稳定构图或重新取景留出空间。",
     ),
-    TITLE("Title safe", "A dotted line inside each frame line for text and graphics."),
+    TITLE("字幕安全区", "每条画幅线内的点线，用于文字与图形。"),
 }
 
 /** A safe area that is switched on, with its share of the frame line. */
