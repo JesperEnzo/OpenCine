@@ -310,7 +310,16 @@ data class LiveMonitorLayout(
                         viewportWidth, floor, record.width, safeTrailing, stickSide,
                     )
                 }
-            val zoom = MonitorLayoutPolicy.portraitZoom(stick)
+            val zoom = if (portrait) {
+                MonitorLayoutPolicy.portraitZoom(stick)
+            } else {
+                // Landscape: park the zoom chip on the trailing rail, above DISP and centred
+                // on the record button's centre line, instead of beside the (hidden) stick.
+                val zw = LiveChromeMetrics.ZOOM
+                val zh = 36f
+                val cx = record.midX
+                MonitorRect(cx - zw / 2f, (disp.y - LiveChromeMetrics.STICK_GAP - zh).coerceAtLeast(0f), zw, zh)
+            }
             val gimbal = MonitorLayoutPolicy.portraitGimbal(stick, zoom)
             return GimbalCluster(
                 MonitorRect(stick.x, stick.y, stick.width, stick.height),
