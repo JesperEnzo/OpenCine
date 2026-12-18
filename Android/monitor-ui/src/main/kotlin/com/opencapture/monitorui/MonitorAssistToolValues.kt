@@ -32,7 +32,7 @@ enum class MonitorAssistTool {
     /** Settings names, matching the shared Swift catalog. */
     val displaySettingsTitle: String
         get() = when (this) {
-            PARADE -> "Parade"
+            PARADE -> "分量示波器"
             ND -> "ND"
             else -> title
         }
@@ -41,23 +41,23 @@ enum class MonitorAssistTool {
         get() =
             when (this) {
                 LUT -> "LUT"
-                PEAK -> "Peaking"
-                FALSE -> "False Color"
-                ZEBRA -> "Zebra"
-                WAVE -> "Waveform"
-                PARADE -> "RGB Parade"
-                HISTO -> "Histogram"
-                VECTOR -> "Vectorscope"
-                LIGHTS -> "Traffic Lights"
-                ND -> "ND Suggestion"
-                EV -> "EV Meter"
-                AUDIO -> "Audio Levels"
-                GUIDES -> "Guides"
-                GRID -> "Grid"
-                CROSS -> "Crosshair"
-                LEVEL -> "Level"
-                DESQ -> "Anamorphic Desqueeze"
-                MIRROR -> "Mirror"
+                PEAK -> "峰值对焦"
+                FALSE -> "伪色"
+                ZEBRA -> "斑马线"
+                WAVE -> "波形图"
+                PARADE -> "分量示波器"
+                HISTO -> "直方图"
+                VECTOR -> "矢量示波器"
+                LIGHTS -> "交通灯"
+                ND -> "ND 建议"
+                EV -> "曝光表"
+                AUDIO -> "音频电平"
+                GUIDES -> "参考线"
+                GRID -> "网格"
+                CROSS -> "十字准线"
+                LEVEL -> "水平仪"
+                DESQ -> "宽银幕还原"
+                MIRROR -> "镜像"
                 PROMPT -> MonitorTeleprompterCopy.title
             }
 
