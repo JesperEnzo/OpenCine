@@ -241,6 +241,8 @@ class OperatorSetupApp(
     val liveStream: (@Composable () -> MonitorSettingsLiveStreamSource?)? = null,
     /** Opens the shared script reader; camera recording remains with the monitor. */
     val teleprompter: (() -> Unit)? = null,
+    /** Opens the RC Plus custom/shoulder-button binding panel; null leaves the row out. */
+    val rcBinding: (() -> Unit)? = null,
 )
 
 fun toggledCleanPins(prefs: OperatorPreferenceStore, current: Set<String>, toolKey: String): Set<String> {
@@ -355,6 +357,7 @@ private fun operatorSetupConfiguration(
             model.hapticsEnabled, model::updateHapticsEnabled, model.keepScreenAwake, model::updateKeepScreenAwake,
             keepAwakeHelp = app.help.KEEP_SCREEN_AWAKE, hapticsHelp = app.help.HAPTICS,
             teleprompter = app.teleprompter,
+            rcBinding = app.rcBinding,
             shutter = model.remoteShutterEnabled?.let { MonitorSettingsRemoteShutter.mediaButtons(it, model::updateRemoteShutterEnabled) },
             motion = MonitorSettingsMotionSource(
                 sensitivity = if (!gimbal) null else MonitorMotionIntegerSetting(model.gimbalStickSensitivity, 1..5,

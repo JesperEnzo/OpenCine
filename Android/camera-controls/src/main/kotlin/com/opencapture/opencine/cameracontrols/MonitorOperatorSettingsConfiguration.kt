@@ -217,6 +217,8 @@ public class MonitorSettingsControlsSource(
     public val autoRotate: MonitorSettingsAutoRotate? = null,
     /** Opens the standalone script reader without changing camera recording. */
     public val teleprompter: (() -> Unit)? = null,
+    /** Opens the RC Plus custom/shoulder-button binding panel; null leaves the row out. */
+    public val rcBinding: (() -> Unit)? = null,
 ) {
     /** The declared auto-rotate, else the flat pair, else none. */
     public val autoRotateRow: MonitorSettingsAutoRotate?
@@ -685,6 +687,13 @@ internal fun SettingsControls(source: MonitorSettingsControlsSource, feedback: (
         MonitorSettingsRowCard(MonitorTeleprompterCopy.title) {
             MonitorSettingsInlineRow(MonitorTeleprompterCopy.readScript, MonitorTeleprompterCopy.settingsHelp, showTopDivider = false) {
                 MonitorSettingsActionPill(MonitorTeleprompterCopy.open, onClick = open, modifier = Modifier.testTag("settings.controls.teleprompter"))
+            }
+        }
+    }
+    source.rcBinding?.let { open ->
+        MonitorSettingsRowCard("遥控器") {
+            MonitorSettingsInlineRow("自定义 / 肩键绑定", null, showTopDivider = false) {
+                MonitorSettingsActionPill("配置", onClick = open, modifier = Modifier.testTag("settings.controls.rcBinding"))
             }
         }
     }
