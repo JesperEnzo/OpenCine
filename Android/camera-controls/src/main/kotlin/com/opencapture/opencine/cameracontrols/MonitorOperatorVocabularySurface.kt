@@ -236,7 +236,7 @@ public fun <Host> MonitorOperatorLiveSurface(chrome: MonitorOperatorLiveChromeSo
                     LiveGimbalSheetHost(chrome.host, layout, layout.gimbalCluster(true), layout.safeLeading, layout.safeTrailing,
                         layout.safeTop, layout.safeBottom)
                 }
-        }), resetFocus = if (focus.resetAvailable) MonitorOperatorFocusReset("Recenter focus", true, false, focusActions.reset) else null,
+        }), resetFocus = null, // RC Plus: hide the recenter-focus rotate arrow (focus stays where tapped)
         reference = reference, motionCluster = motionCluster,
         teleprompterObstacles = if (!locked && interactive && focus.aeLocked) listOf(layout.aeUnlock(motionCluster)) else emptyList())
     MonitorOperatorLiveSurface(chrome.capture.control, session, geometry, source,
