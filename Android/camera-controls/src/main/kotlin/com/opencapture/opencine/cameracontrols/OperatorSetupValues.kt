@@ -167,38 +167,31 @@ open class OperatorHelpCopy(appName: String) {
         "打开片段时下载相机原始文件。关闭则仅保留 720p 代理以节省空间。分享需要原始文件，若未缓存请连接相机。"
     val FEED_UPSCALER = MonitorSettingsCopy.feedUpscaler
     val FALSE_COLOR_SCALE =
-        "The camera color mode selects D-Log, D-Log2, Rec.709, or HLG automatically. " +
-            "CineStop paints five stops around 18% gray, read through the " +
-            "camera's log curve: dark green −2, yellow-green −1, gray at 18%, light pink +1 " +
-            "(skin), soft yellow +2 (upper skin limit). Red is clipped and violet is crushed; " +
-            "other shadows are flat dark gray and other highlights flat light gray. " +
-            "Video paints video-level IRE stripes (green 41–48, pink 61–70, red clip) " +
-            "over luminance grayscale. IRE paints six video-level zones over " +
-            "luminance grayscale: purple crush, blue near-black, green 18% gray, pink one " +
-            "stop over, yellow near clip, red clip. On log, Video and IRE read the camera's " +
-            "Rec.709 look (709) or the raw signal (LOG), set under Read. Limits paints only shadow and highlight warnings, leaving other colors untouched."
+        "相机色彩模式自动选择 D-Log、D-Log2、Rec.709 或 HLG。" +
+            "CineStop 以 18% 灰为中心绘制五档，经相机 Log 曲线读取：深绿 −2，黄绿 −1，18% 灰，浅粉 +1（肤色），柔黄 +2（肤色上限）。红色为裁切，紫色为压暗；其余暗部为平深灰，其余亮部为平浅灰。" +
+            "Video 在亮度灰度上叠加视频级 IRE 条纹（绿 41–48，粉 61–70，红裁切）。IRE 在亮度灰度上绘制六个视频级区间：紫压暗、蓝近黑、绿 18% 灰、粉过一档、黄近裁切、红裁切。在 Log 下，Video 与 IRE 读取相机的 Rec.709 外观（709）或原始信号（LOG），在读取项中设置。Limits 仅绘制暗部与亮部警告，其余颜色不变。"
     val FALSE_COLOR_REFERENCE =
-        "Show a compact color key over live view while False Color is active."
+        "伪色开启时，在监看画面上显示精简色标。"
     val PEAKING_SENSITIVITY =
-        "Higher sensitivity catches finer edges but can get noisy on detailed scenes."
-    val PEAKING_COLOR = "Choose the edge color that stays readable over your typical scene."
+        "灵敏度越高，越能捕捉细边缘，但细节丰富的场景可能出现噪点。"
+    val PEAKING_COLOR = "选择在典型场景下仍清晰可辨的边缘颜色。"
     val PEAKING_MONO_BACKGROUND =
-        "Shows the picture in black and white while peaking is on, so the edges stand out. The LUT stays selected."
+        "峰值对焦开启时将画面转为黑白，突出边缘。LUT 保持选中。"
     val ZEBRA_UNITS =
-        "Switch between native 0-255 encoded codes and a 0-100 monitoring IRE scale."
+        "在原生 0–255 编码值与 0–100 监看 IRE 标度之间切换。"
     val ZEBRA_HIGHLIGHT =
-        "High zebra warns when bright detail approaches clipping after the active log curve is compensated."
+        "高光斑马线：在当前 Log 曲线补偿后，明亮细节接近裁切时发出警告。"
     val ZEBRA_MIDTONE =
-        "Midtone zebra gives a curve-compensated reference band for faces or key subject exposure."
+        "中间调斑马线：为人脸或主体曝光提供经曲线补偿的参考带。"
     val WAVEFORM_BRIGHTNESS =
-        "Raise trace intensity when the waveform is hard to read in bright light."
-    val PARADE_BRIGHTNESS = "Raise trace intensity when channel separation is hard to see."
+        "光线明亮、波形难以辨认时，提高波形迹线强度。"
+    val PARADE_BRIGHTNESS = "通道分离不明显时，提高迹线强度。"
     val VECTORSCOPE_ZOOM =
-        "Magnifies only the chroma trace; the graticule stays at unity. The vectorscope reads the camera signal through the built-in display tone map, whatever LUT is on, so chroma stays meaningful."
+        "仅放大色度迹线；网格保持原比例。矢量示波器经内置显示色调映射读取相机信号，无论当前 LUT 为何，色度始终有效。"
     val VECTORSCOPE_BRIGHTNESS =
-        "Raise trace intensity when the chroma plot is hard to read."
+        "色度曲线难以辨认时，提高迹线强度。"
     val TRAFFIC_LIGHTS_COMPENSATION =
-        "Stops of crush/clip tolerance before a channel indicator glows. Shared with the histogram traffic lights."}
+        "通道指示灯亮起前的压暗 / 裁切宽容度档位。与直方图交通灯共用。"}
 
 /**
  * The clip cache directories: the app's [mediaRoots] (per-camera folders, each keeping its `index.json`)
