@@ -451,8 +451,8 @@ internal fun <K, S, M, N> MonitorOperatorLiveComposition(
         MonitorTelemetry(status.signalBars, status.fps, power.map {
             MonitorTelemetryPower(it.camera, it.percent, it.charging, it.bars, it.barCount, it.warning, it.exhausted,
                 it.externalPower)
-        }, horizontal = layout.portrait && !layout.tablet, metrics = telemetryMetrics,
-            modifier = edit(sections.power), showsLink = linkMounted && (!layout.portrait || layout.tablet))
+        }, horizontal = clean || layout.portrait && !layout.tablet, metrics = telemetryMetrics,
+            modifier = edit(sections.power), showsLink = linkMounted && (!layout.portrait || layout.tablet || clean))
     }
     MonitorScreen(control, layout, MonitorScreenPresentation(visible = !covered || editing != null,
         interactive = editing == null && interactionEnabled, statusMounted = sections.status in mounted &&
@@ -542,7 +542,7 @@ internal fun <K, S, M, N> MonitorOperatorLiveComposition(
                 }, color = { if (!inline) shownColor?.let { Readout(it) } },
                 mode = { modeShown?.let { Readout(it, accent = it.id == plan.accented) } },
                 link = { MonitorTelemetry(status.signalBars, status.fps, emptyList(), horizontal = true,
-                    showsLink = linkMounted, showsPower = false, metrics = telemetryMetrics) },
+                    showsLink = linkMounted && !clean, showsPower = false, metrics = telemetryMetrics) },
                 corner = if (cornerReadouts.isEmpty()) null else { {
                     com.opencapture.opencine.appkit.MonitorOperatorCaptureCorner(captureInputs, cornerReadouts,
                         control, state, source, enabled = interactive && !assistInspectorPresented,
