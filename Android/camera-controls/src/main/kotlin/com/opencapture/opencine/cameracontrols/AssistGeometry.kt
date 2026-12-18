@@ -54,9 +54,14 @@ object AudioAssist {
     const val RED_FROM_DB = -6.0
     val guideMarks = doubleArrayOf(0.0, -6.0, -18.0, -36.0)
 
-    /** Fresh meter: left of the movement well, vertically centered on the canvas. */
+    /** Fresh meter: trailing black lane in landscape (vertically centered), leading lane in portrait. */
     fun defaultCenter(canvas: MonitorScopeRect, movement: MonitorScopeRect, size: MonitorScopeSize): MonitorScopePoint {
-        val fallback = MonitorScopePoint(movement.minX + size.width / 2f, canvas.midY)
+        val landscape = canvas.width >= canvas.height
+        val fallback = if (landscape) {
+            MonitorScopePoint(movement.maxX - size.width / 2f - 8f, canvas.midY)
+        } else {
+            MonitorScopePoint(movement.minX + size.width / 2f, canvas.midY)
+        }
         return MonitorScopePanelMath.clamp(fallback, size, movement)
     }
 }

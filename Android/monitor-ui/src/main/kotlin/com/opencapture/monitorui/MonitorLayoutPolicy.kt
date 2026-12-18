@@ -526,7 +526,7 @@ object MonitorLayoutPolicy {
         val cornerClearance = cutoutPhoneCornerInset(h, tablet, hasCutout)
         val cornerTop = (if (tablet) 12f else if (hasCutout) 8f else 52f) + controlInset + max(0f, cornerClearance - 6f)
         val settings = MonitorRect(
-            if (tablet) w - 8f - button * 2f - SETTINGS_MEDIA_GAP else record.midX - button / 2f,
+            if (tablet) w - 8f - button * 2f - SETTINGS_MEDIA_GAP else record.maxX - button,
             cornerTop, button, button,
         )
         val media = MonitorRect(

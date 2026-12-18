@@ -41,7 +41,11 @@ public class MonitorOperatorExposureReading(stops: Double?, available: Boolean =
     public companion object {
         public fun frame(feed: MonitorRect, mode: MonitorDisplayMode, avoid: MonitorRect? = null): MonitorRect? {
             if (mode != MonitorDisplayMode.LIVE || feed.width < 40f || feed.height < 84f) return null
-            val x = feed.minX + 6f
+            val meterW = 28f
+            // RC Plus landscape leaves a black lane beside the feed: park the meter in the leading
+            // lane instead of hugging the picture edge. Fall back inside the feed when the lane is
+            // too narrow to hold the strip.
+            val x = if (feed.minX >= meterW + 12f) feed.minX - meterW - 8f else feed.minX + 6f
             val top = feed.minY + 6f
             val bottom = feed.maxY - 6f
             val preferredCenter = feed.midY - 16f
@@ -50,7 +54,7 @@ public class MonitorOperatorExposureReading(stops: Double?, available: Boolean =
                 if (height < 72f) return null
                 // Not coerceIn: upper - height can round an ULP below lower, and coerceIn throws.
                 val y = maxOf(lower, minOf(preferredCenter - height / 2f, upper - height))
-                return MonitorRect(x, y, 28f, height)
+                return MonitorRect(x, y, meterW, height)
             }
             val preferred = fit(top, bottom) ?: return null
             if (avoid == null || avoid.isEmpty || avoid.minX >= preferred.maxX || avoid.maxX <= x ||
