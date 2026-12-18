@@ -106,6 +106,7 @@ fun MonitorCameraValues(values: List<MonitorValue>, enabled: Boolean, portrait: 
         Triple(valueWidth + icons, labelWidth, icons)
     }
     val intrinsic = measured.map { (value, label, _) -> maxOf(value, label) + 8f }
+    val singleWidth = measured.map { (value, label, icons) -> value + label + icons + 10f }
     BoxWithConstraints(if (corner) modifier else modifier.fillMaxWidth()) {
         if (corner) {
             val widths = MonitorStatusCorner.widths(intrinsic.map { maxOf(44f, it) },
@@ -128,17 +129,20 @@ fun MonitorCameraValues(values: List<MonitorValue>, enabled: Boolean, portrait: 
         val columnCount = columns?.coerceIn(1, values.size.coerceAtLeast(1))
             ?: MonitorLayoutPolicy.valueColumns(values.size, portrait, tablet)
         val grid = portrait && !tablet
-        val gap = if (grid) 14f else ((maxWidth.value - intrinsic.sum()) / (values.size - 1).coerceAtLeast(1)).coerceIn(16f, 34f)
+        val gap = if (grid) 14f else ((maxWidth.value - singleWidth.sum()) / (values.size - 1).coerceAtLeast(1)).coerceIn(16f, 34f)
         Column(verticalArrangement = Arrangement.spacedBy(if (grid) 10.dp else 8.dp)) {
             values.chunked(columnCount).forEachIndexed { rowIndex, row ->
                 Row(Modifier.then(if (grid) Modifier.fillMaxWidth() else Modifier.horizontalScroll(rememberScrollState()).widthIn(min = rowWidth)),
                     horizontalArrangement = Arrangement.spacedBy(gap.dp, Alignment.CenterHorizontally), verticalAlignment = Alignment.Bottom) {
                     row.forEachIndexed { column, item ->
+                        val tileWidth = if (grid) intrinsic[rowIndex * columnCount + column]
+                            else singleWidth[rowIndex * columnCount + column]
                         MonitorCameraValueTile(item,
-                            Modifier.then(if (grid) Modifier.weight(1f) else Modifier.width(intrinsic[rowIndex * columnCount + column].dp))
+                            Modifier.then(if (grid) Modifier.weight(1f) else Modifier.width(tileWidth.dp))
                                 .heightIn(min = if (grid) 32.dp else 34.dp),
                             valueStyle, labelStyle, enabled, owner, itemModifier, quickControl, onQuickCommit,
-                            quickPreview, notifyQuickActive, quickBottomClearanceDp, onHold, onOpen, fromTop = false)
+                            quickPreview, notifyQuickActive, quickBottomClearanceDp, onHold, onOpen, fromTop = false,
+                            singleLine = !portrait)
                     }
                     if (grid) repeat(columnCount - row.size) { Box(Modifier.weight(1f)) }
                 }
@@ -153,10 +157,11 @@ private fun MonitorCameraValueTile(item: MonitorValue, sizing: Modifier, valueSt
     enabled: Boolean, owner: MonitorQuickGestureOwner, itemModifier: (String) -> Modifier,
     quickControl: (String) -> MonitorQuickControl?, onQuickCommit: (String, MonitorQuickControl, String) -> Unit,
     quickPreview: (@Composable (String, MonitorQuickPreview, Float) -> Unit)?, notifyQuickActive: (Boolean) -> Unit,
-    quickBottomClearanceDp: Float, onHold: (String) -> (() -> Unit)?, onOpen: (String) -> Unit, fromTop: Boolean) {
+    quickBottomClearanceDp: Float, onHold: (String) -> (() -> Unit)?, onOpen: (String) -> Unit, fromTop: Boolean,
+    singleLine: Boolean = false) {
     val renderPreview: (@Composable (MonitorQuickPreview, Float) -> Unit)? =
         if (quickPreview == null) null else { preview, maxHeight -> quickPreview(item.id, preview, maxHeight) }
-    Column(sizing
+    val container = sizing
         .then(itemModifier(item.id))
         .background(if (item.selected) MonitorPalette.accent.copy(alpha = .14f) else Color.Transparent, RoundedCornerShape(8.dp))
         .monitorReadoutGesture(quickControl(item.id), enabled && item.enabled && (owner.owner == null || owner.owner == item.id),
@@ -168,18 +173,31 @@ private fun MonitorCameraValueTile(item: MonitorValue, sizing: Modifier, valueSt
             if (!item.enabled) disabled()
         }
         .monitorReadoutShadow()
-        .padding(horizontal = 4.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically)) {
-        val valueTint = if (item.selected) MonitorPalette.accent else MonitorPalette.text
+        .padding(horizontal = 4.dp)
+    val valueTint = if (item.selected) MonitorPalette.accent else MonitorPalette.text
+    val valueRow: @Composable () -> Unit = {
         Row(Modifier.alpha(if (item.dimmed) MONITOR_DIMMED_VALUE_ALPHA else 1f),
             horizontalArrangement = Arrangement.spacedBy(3.dp), verticalAlignment = Alignment.CenterVertically) {
             item.valueIcon?.let { MonitorIcon(it, null, Modifier.size(17.dp), valueTint) }
             Text(item.value, color = valueTint, style = valueStyle, maxLines = 1, softWrap = false)
             item.badgeIcon?.let { MonitorIcon(it, null, Modifier.size(11.dp), valueTint) }
         }
-        Text(item.label, color = if (item.selected) MonitorPalette.accent else MonitorPalette.muted,
-            style = labelStyle, maxLines = 1)
+    }
+    if (singleLine) {
+        Row(container, verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+            Text(item.label, color = if (item.selected) MonitorPalette.accent else MonitorPalette.muted,
+                style = labelStyle, maxLines = 1)
+            valueRow()
+        }
+    } else {
+        Column(container,
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically)) {
+            valueRow()
+            Text(item.label, color = if (item.selected) MonitorPalette.accent else MonitorPalette.muted,
+                style = labelStyle, maxLines = 1)
+        }
     }
 }
 

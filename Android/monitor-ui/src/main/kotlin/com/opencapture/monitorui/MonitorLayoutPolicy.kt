@@ -537,7 +537,7 @@ object MonitorLayoutPolicy {
         val lock = MonitorRect(12f, (h - button) / 2f, button, button)
         val gauges = MonitorRect(12f, cornerTop, 58f, 68f)
         val statusX = max(77f, anchor.x + 12f)
-        val status = MonitorRect(
+        val baseStatus = MonitorRect(
             statusX, (if (tablet) 4f else 0f) + controlInset,
             max(0f, settings.x - statusX - 12f), if (tablet) 46f else 44f,
         )
@@ -545,7 +545,13 @@ object MonitorLayoutPolicy {
         val valuesH = if (showsValues) landscapeValuesHeight() * valuesScale else 0f
         val bottomPad = landscapeBottomClearance(safeBottom)
         val valuesY = h - bottomPad - valuesH
-        val values = MonitorRect(side, valuesY + 4f, max(0f, w - side * 2f), valuesH)
+        val baseValues = MonitorRect(side, valuesY + 4f, max(0f, w - side * 2f), valuesH)
+        // Clean: tuck the header and values strip into the top/bottom letterbox bars (24dp each),
+        // so neither row overlaps the feed. Single-line strip keeps the bar slim.
+        val cleanBarH = 20f
+        val cleanStatus = if (clean) MonitorRect(0f, 2f, w, cleanBarH) else baseStatus
+        val cleanValues = if (clean) MonitorRect(side, h - 22f, max(0f, w - side * 2f), cleanBarH) else baseValues
+        val valuesMidY = cleanValues.midY
         val floor = valuesY - 8f
         val assistHeight = button * 2f + 8f + ASSIST_SPACING
         val assists = MonitorRect(
@@ -558,12 +564,12 @@ object MonitorLayoutPolicy {
         // park the zoom chip on the strip's trailing edge instead of the trailing rail.
         val cleanRecord = if (clean) {
             val r = 48f
-            MonitorRect((w - r) / 2f, valuesY + valuesH / 2f - r / 2f, r, r)
+            MonitorRect((w - r) / 2f, valuesMidY - r / 2f, r, r)
         } else record
         val cleanZoom = if (clean) {
             val zw = LiveChromeMetrics.ZOOM_CHIP_DP
             val zh = 36f
-            MonitorRect(w - 12f - zw, valuesY + valuesH / 2f - zh / 2f, zw, zh)
+            MonitorRect(w - 12f - zw, valuesMidY - zh / 2f, zw, zh)
         } else zoom
         val gimbal = landscapeGimbal(stick, cleanZoom)
         val compass = headTrack(stick, zoom)
@@ -571,7 +577,7 @@ object MonitorLayoutPolicy {
             max(safeLeading + 8f, stick.x - 50f), stick.maxY - 40f, 40f, 40f,
         )
         return MonitorFieldLayout(
-            viewport, picture, status, values, system, lock, gauges, settings, media, cleanRecord, display,
+            viewport, picture, cleanStatus, cleanValues, system, lock, gauges, settings, media, cleanRecord, display,
             assists, stick, cleanZoom, gimbal, compass, MonitorRect(0f, 0f, 0f, 0f), focusReset,
             false, tablet, fill, floor, interfaceScale = valuesScale,
         )
