@@ -14,21 +14,21 @@ import kotlin.math.roundToInt
  * Swift twin: `MonitorReadoutTile`.
  */
 public enum class MonitorReadoutTile(public val raw: String, public val title: String, public val help: String? = null) {
-    MODE("mode", "Mode"),
-    APERTURE("aperture", "Aperture"),
-    SHUTTER("shutter", "Shutter"),
-    ISO("iso", "ISO", "Dual base ISO shows inside this tile."),
-    EXPOSURE_COMPENSATION("exposureCompensation", "Exposure Compensation"),
-    WHITE_BALANCE("whiteBalance", "White Balance", "Kelvin and tint show inside this tile."),
-    FOCUS("focus", "Focus"),
-    METERING("metering", "Metering"),
-    STABILIZATION("stabilization", "Stabilization"),
-    AUDIO("audio", "Audio"),
-    PHOTO_TIMER("photoTimer", "Photo Timer"),
-    RELEASE_MODE("releaseMode", "Release Mode"),
-    PHOTO_QUALITY("photoQuality", "Photo Quality"),
-    IMAGE_AREA("imageArea", "Image Area"),
-    PICTURE_CONTROL("pictureControl", "Picture Control"),
+    MODE("mode", "拍摄模式"),
+    APERTURE("aperture", "光圈"),
+    SHUTTER("shutter", "快门"),
+    ISO("iso", "ISO", "双原生 ISO 显示在该瓦片内。"),
+    EXPOSURE_COMPENSATION("exposureCompensation", "曝光补偿"),
+    WHITE_BALANCE("whiteBalance", "白平衡", "色温与色调显示在该瓦片内。"),
+    FOCUS("focus", "对焦"),
+    METERING("metering", "测光"),
+    STABILIZATION("stabilization", "防抖"),
+    AUDIO("audio", "音频"),
+    PHOTO_TIMER("photoTimer", "定时拍摄"),
+    RELEASE_MODE("releaseMode", "快门模式"),
+    PHOTO_QUALITY("photoQuality", "画质"),
+    IMAGE_AREA("imageArea", "画幅"),
+    PICTURE_CONTROL("pictureControl", "影像控制"),
     ;
 
     public companion object {
@@ -112,18 +112,18 @@ public class MonitorInterfaceLayoutStore(private val storage: SharedPreferences,
 
 /** Settings copy for the readouts and layout card. Swift twin: `MonitorInterfaceLayoutCopy`. */
 public object MonitorInterfaceLayoutCopy {
-    public const val TITLE: String = "Readouts and Layout"
-    public const val SIZE: String = "Camera Values Size"
-    public const val SIZE_HELP: String = "Scales the camera values along the bottom, 70 to 160%. The record button keeps its size."
-    public const val SMALLER: String = "Smaller"
-    public const val LARGER: String = "Larger"
-    public const val VIDEO_TILES: String = "Video readouts"
-    public const val PHOTO_TILES: String = "Photo readouts"
-    public const val TILES_HELP: String = "Hidden readouts leave the capture strip; the camera keeps its settings."
-    public const val RESET_POSITIONS: String = "Reset On-Screen Tool Positions"
+    public const val TITLE: String = "读数与布局"
+    public const val SIZE: String = "拍摄参数尺寸"
+    public const val SIZE_HELP: String = "缩放底部拍摄参数的大小，70%–160%，录制按钮尺寸保持不变。"
+    public const val SMALLER: String = "缩小"
+    public const val LARGER: String = "放大"
+    public const val VIDEO_TILES: String = "视频读数"
+    public const val PHOTO_TILES: String = "照片读数"
+    public const val TILES_HELP: String = "隐藏的读数会从参数条移除，相机设置不受影响。"
+    public const val RESET_POSITIONS: String = "重置屏幕工具位置"
     public const val RESET_POSITIONS_HELP: String =
-        "Puts the scopes, meters and false color key back where they start, in both orientations."
-    public const val POSITIONS_RESET: String = "Tool positions reset."
+        "把示波器、测光表与伪色参考键恢复到初始位置，横竖屏均生效。"
+    public const val POSITIONS_RESET: String = "工具位置已重置。"
     public fun sizeLabel(percent: Int): String = "$percent%"
 }
 

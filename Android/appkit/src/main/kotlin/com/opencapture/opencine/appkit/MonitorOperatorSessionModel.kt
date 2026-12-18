@@ -170,6 +170,8 @@ public class MonitorOperatorSessionModel(
     }
 
     public fun mounts(section: MonitorDisplaySection): Boolean {
+        // 物理摇杆驱动，屏幕虚拟摇杆不挂载（彻底隐藏 on-screen gimbal stick）。
+        if (section == MonitorDisplaySection.GIMBAL_STICK) return false
         if (editingMode == mode && MonitorDisplayChrome.isConfigurable(section, mode)) return true
         if (section == MonitorDisplaySection.RAIL_SETTINGS) {
             return com.opencapture.monitorui.MonitorSideRailPlan.showsSettings(

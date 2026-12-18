@@ -10,43 +10,43 @@ import org.json.JSONObject
 public enum class MonitorDisplayMode(public val title: String, public val settingsTitle: String, public val settingsCaption: String) {
     LIVE(
         "Live",
-        "DISP 1 · Live",
-        "The full monitor. Set what it shows in Edit view.",
+        "DISP 1 · 实时",
+        "完整监看画面，可在编辑视图设置显示哪些内容。",
     ),
     CLEAN(
         "Clean",
-        "DISP 2 · Clean",
-        "A stripped-back image. Same elements as DISP 1. Status, tool and capture bars start off. Pin which view assists stay on.",
+        "DISP 2 · 纯净",
+        "精简画面，元素与 DISP 1 相同。状态条、工具条与参数条默认关闭，可固定保留需要的辅助工具。",
     ),
     COMMAND(
         "Command",
-        "DISP 3 · Command",
-        "The camera dashboard in place of the picture. Only the rail is yours to arrange.",
+        "DISP 3 · 控制面板",
+        "以相机控制面板代替画面，仅侧栏可自行排布。",
     ),
 }
 
 public enum class MonitorDisplaySection(public val key: String, public val title: String) {
-    STATUS_BAR("statusBar", "Status Bar"),
-    TOOL_BAR("toolBar", "Tool Bar"),
-    CAMERA_VALUES("cameraValues", "Camera Values"),
-    LOCK_BUTTON("lockButton", "Lock Button"),
-    BATTERIES("batteries", "Batteries"),
-    RAIL_RECORD("railRecord", "Record"),
-    RAIL_MEDIA("railMedia", "Media"),
-    RAIL_SETTINGS("railSettings", "Settings"),
-    ZOOM_CHIP("zoomChip", "Zoom Chip"),
-    GIMBAL_STICK("gimbalStick", "Gimbal Stick"),
-    FOCUS_BOX("focusBox", "Face Box"),
+    STATUS_BAR("statusBar", "状态栏"),
+    TOOL_BAR("toolBar", "辅助工具条"),
+    CAMERA_VALUES("cameraValues", "拍摄参数"),
+    LOCK_BUTTON("lockButton", "锁定按钮"),
+    BATTERIES("batteries", "电量"),
+    RAIL_RECORD("railRecord", "录制"),
+    RAIL_MEDIA("railMedia", "媒体"),
+    RAIL_SETTINGS("railSettings", "设置"),
+    ZOOM_CHIP("zoomChip", "变焦倍率"),
+    GIMBAL_STICK("gimbalStick", "虚拟摇杆"),
+    FOCUS_BOX("focusBox", "对焦框"),
     REC_READOUT("recReadout", "REC"),
-    TIMECODE("timecode", "Timecode"),
-    FORMAT("format", "Format"),
-    CODEC("codec", "Codec"),
-    COLOR("color", "Color"),
-    STORAGE("storage", "Storage"),
+    TIMECODE("timecode", "时间码"),
+    FORMAT("format", "分辨率/帧率"),
+    CODEC("codec", "编码格式"),
+    COLOR("color", "色彩模式"),
+    STORAGE("storage", "剩余时长"),
     FPS("fps", "FPS"),
     /** An app's on-picture focus accessory (camera-controls `MonitorOperatorFocusAccessoryViews`). Offered only
      * by a host that composes one; a running move shows its transport regardless. */
-    FOCUS_ACCESSORY("focusAccessory", "Focus Panel"),
+    FOCUS_ACCESSORY("focusAccessory", "对焦面板"),
 }
 
 public data class MonitorDisplayChrome(

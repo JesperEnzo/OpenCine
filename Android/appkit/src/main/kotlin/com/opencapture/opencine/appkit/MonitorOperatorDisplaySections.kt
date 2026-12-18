@@ -38,16 +38,16 @@ public fun MonitorOperatorDisplaySections(
             reset = {
                 feedback()
                 onChange(mode, MonitorDisplayChrome.defaults(mode))
-            }, editHint = "Arrange the bars, readouts and tools directly on the monitor.",
+            }, editHint = "直接在监看画面上排布各工具条、读数与按钮。",
             edit = edit?.let { action -> { action(mode) } },
-            unavailableEditHelp = "Connect to arrange this on the monitor.",
+            unavailableEditHelp = "连接相机后可在监看画面上排布。",
             visibility = order.filter { it in offered && MonitorDisplayChrome.isConfigurable(it, mode) }.map { section ->
                 MonitorDisplayToggle(id = mode.name + "." + section.name,
-                    title = if (section == MonitorDisplaySection.FOCUS_BOX) "AF Box" else section.title,
+                    title = if (section == MonitorDisplaySection.FOCUS_BOX) "对焦框" else section.title,
                     isOn = value.isVisible(section), help = displayHelp(section)) {
                     feedback(); onChange(mode, value.toggling(section))
                 }
-            }, pinsTitle = "View assists that stay on in clean view",
+            }, pinsTitle = "纯净视图中保持开启的辅助工具",
             pins = if (mode != MonitorDisplayMode.CLEAN) emptyList() else assist.cleanPinTools.filter { it in pinnable }.map { tool ->
                 MonitorDisplayToggle(id = "clean.pin." + tool.name, title = tool.title,
                     isOn = tool in assist.pinned, accessibilityLabel = "Keep ${tool.title} in clean view") {
@@ -63,24 +63,24 @@ public fun MonitorOperatorDisplaySections(
 }
 
 private fun displayHelp(section: MonitorDisplaySection): String = when (section) {
-    MonitorDisplaySection.STATUS_BAR -> "REC, timecode, format, and FPS along the top of the feed."
-    MonitorDisplaySection.TOOL_BAR -> "The view-assist strip under the feed."
-    MonitorDisplaySection.CAMERA_VALUES -> "ISO, shutter, white balance, and the rest of the capture strip."
-    MonitorDisplaySection.LOCK_BUTTON -> "Side-rail lock. Remounts while the interface is locked."
-    MonitorDisplaySection.BATTERIES -> "Phone and camera battery cluster."
-    MonitorDisplaySection.REC_READOUT -> "Standby / recording chip on the status bar."
-    MonitorDisplaySection.TIMECODE -> "Running timecode on the status bar."
-    MonitorDisplaySection.FORMAT -> "Recording resolution and frame rate."
-    MonitorDisplaySection.CODEC -> "Recording codec chip on the status bar."
-    MonitorDisplaySection.COLOR -> "Color mode chip on the status bar."
-    MonitorDisplaySection.STORAGE -> "Remaining media time on the status bar."
-    MonitorDisplaySection.FPS -> "Live-view rate and link bars."
-    MonitorDisplaySection.RAIL_RECORD -> "Rail record lamp. Stays available while rolling."
-    MonitorDisplaySection.RAIL_MEDIA -> "Rail media button."
-    MonitorDisplaySection.RAIL_SETTINGS -> "Rail settings button. Always an escape hatch."
-    MonitorDisplaySection.ZOOM_CHIP -> "Live zoom readout on the feed."
-    MonitorDisplaySection.GIMBAL_STICK -> "On-screen gimbal stick."
-    MonitorDisplaySection.FOCUS_BOX -> "Focus and face-tracking brackets on the feed."
+    MonitorDisplaySection.STATUS_BAR -> "顶部的 REC、时间码、分辨率与 FPS。"
+    MonitorDisplaySection.TOOL_BAR -> "画面下方的辅助工具条。"
+    MonitorDisplaySection.CAMERA_VALUES -> "ISO、快门、白平衡等拍摄参数条。"
+    MonitorDisplaySection.LOCK_BUTTON -> "侧栏锁定按钮，界面锁定后仍可重新挂载。"
+    MonitorDisplaySection.BATTERIES -> "手机与相机电量簇。"
+    MonitorDisplaySection.REC_READOUT -> "状态栏上的待机/录制标识。"
+    MonitorDisplaySection.TIMECODE -> "状态栏上的运行时间码。"
+    MonitorDisplaySection.FORMAT -> "录制分辨率与帧率。"
+    MonitorDisplaySection.CODEC -> "状态栏上的编码格式标识。"
+    MonitorDisplaySection.COLOR -> "状态栏上的色彩模式标识。"
+    MonitorDisplaySection.STORAGE -> "状态栏上的剩余媒体时长。"
+    MonitorDisplaySection.FPS -> "实时画面帧率与链路条。"
+    MonitorDisplaySection.RAIL_RECORD -> "侧栏录制指示灯，录制中保持可用。"
+    MonitorDisplaySection.RAIL_MEDIA -> "侧栏媒体按钮。"
+    MonitorDisplaySection.RAIL_SETTINGS -> "侧栏设置按钮，随时可退出。"
+    MonitorDisplaySection.ZOOM_CHIP -> "画面上的实时变焦倍率。"
+    MonitorDisplaySection.GIMBAL_STICK -> "画面上的虚拟摇杆。"
+    MonitorDisplaySection.FOCUS_BOX -> "画面上的对焦与人脸跟踪框。"
     MonitorDisplaySection.FOCUS_ACCESSORY ->
-        "Focus setup and transport on the feed. A running move keeps Stop and Pause in every view."
+        "画面上的对焦设置与控制。录制中的运镜会在所有视图保留停止与暂停。"
 }
