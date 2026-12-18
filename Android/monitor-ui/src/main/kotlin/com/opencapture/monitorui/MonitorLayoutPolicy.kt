@@ -424,11 +424,14 @@ object MonitorLayoutPolicy {
         return MonitorRect((width - imageW) / 2f, (height - imageH) / 2f, imageW, imageH)
     }
 
-    /** The smallest rect of `aspect` covering (center-crop) the landscape viewport; overflow is clipped. */
-    private fun landscapeCoverFrame(width: Float, height: Float, aspect: Float): MonitorRect {
-        var imageW = height * aspect
-        var imageH = height
-        if (imageW < width) { imageW = width; imageH = width / aspect }
+    /**
+     * Width-first contain: span the full viewport width; if the feed would run taller than the
+     * viewport, fall back to height fit. The whole frame stays visible (no crop); bars may remain.
+     */
+    private fun landscapeFitFrame(width: Float, height: Float, aspect: Float): MonitorRect {
+        var imageW = width
+        var imageH = width / aspect
+        if (imageH > height) { imageH = height; imageW = height * aspect }
         return MonitorRect((width - imageW) / 2f, (height - imageH) / 2f, imageW, imageH)
     }
 
@@ -502,7 +505,7 @@ object MonitorLayoutPolicy {
         // 16:9 frame instead of growing taller: on a tablet the video's bars stay top and bottom
         // and the still is pillarboxed. A wider picture still spans the usable width.
         val picture = when {
-            fill -> landscapeCoverFrame(w, h, aspect)
+            fill -> landscapeFitFrame(w, h, aspect)
             aspect < FRAME_ASPECT -> frame.fittedContent(aspect)
             else -> landscapeFrame(w, h, cut, aspect)
         }
