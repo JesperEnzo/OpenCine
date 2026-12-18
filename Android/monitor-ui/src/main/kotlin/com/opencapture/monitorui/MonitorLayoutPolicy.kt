@@ -424,6 +424,14 @@ object MonitorLayoutPolicy {
         return MonitorRect((width - imageW) / 2f, (height - imageH) / 2f, imageW, imageH)
     }
 
+    /** The smallest rect of `aspect` covering (center-crop) the landscape viewport; overflow is clipped. */
+    private fun landscapeCoverFrame(width: Float, height: Float, aspect: Float): MonitorRect {
+        var imageW = height * aspect
+        var imageH = height
+        if (imageW < width) { imageW = width; imageH = width / aspect }
+        return MonitorRect((width - imageW) / 2f, (height - imageH) / 2f, imageW, imageH)
+    }
+
     /**
      * Production Field Monitor geometry. Viewport and insets are inputs;
      * camera brands are absent. Native shells retain the feed.
@@ -493,7 +501,11 @@ object MonitorLayoutPolicy {
         // A picture taller than the frame (a 3:2 or 4:3 still) scales down inside the video's
         // 16:9 frame instead of growing taller: on a tablet the video's bars stay top and bottom
         // and the still is pillarboxed. A wider picture still spans the usable width.
-        val picture = if (aspect < FRAME_ASPECT) frame.fittedContent(aspect) else landscapeFrame(w, h, cut, aspect)
+        val picture = when {
+            fill -> landscapeCoverFrame(w, h, aspect)
+            aspect < FRAME_ASPECT -> frame.fittedContent(aspect)
+            else -> landscapeFrame(w, h, cut, aspect)
+        }
         // Where the frame leaves bars above and below (a tablet), the status row sits on the top
         // bar as in video, so a still keeps it where video has it. Where the frame runs the full
         // height (a phone), the status row stays on the picture itself.
@@ -547,7 +559,7 @@ object MonitorLayoutPolicy {
         return MonitorFieldLayout(
             viewport, picture, status, values, system, lock, gauges, settings, media, record, display,
             assists, stick, zoom, gimbal, compass, MonitorRect(0f, 0f, 0f, 0f), focusReset,
-            false, tablet, false, floor, interfaceScale = valuesScale,
+            false, tablet, fill, floor, interfaceScale = valuesScale,
         )
     }
 

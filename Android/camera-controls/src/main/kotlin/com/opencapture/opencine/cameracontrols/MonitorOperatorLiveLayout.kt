@@ -27,7 +27,7 @@ public fun monitorOperatorLiveLayout(viewport: MonitorOperatorViewport, assist: 
     focusResetAvailable: Boolean, valueCount: Int? = null): MonitorOperatorLiveLayout {
     val portrait = viewport.height > viewport.width
     val desqueezed = assist.isVisible(MonitorAssistTool.DESQ)
-    val fill = verticalPicture || (!desqueezed && portraitAspect == PortraitFeedAspect.FILL)
+    val fill = verticalPicture || assist.clean || (!desqueezed && portraitAspect == PortraitFeedAspect.FILL)
     val showsToolbar = mounts(MonitorDisplaySection.TOOL_BAR)
     val showsValues = mounts(MonitorDisplaySection.CAMERA_VALUES)
     val zones = if (portrait) portraitZones(viewport.width, viewport.height, viewport.top, viewport.bottom,
@@ -68,7 +68,7 @@ public fun monitorOperatorFieldLayout(viewport: MonitorOperatorViewport, assist:
     mounts: (MonitorDisplaySection) -> Boolean, portraitAspect: PortraitFeedAspect?, pictureAspect: Float,
     verticalPicture: Boolean, valueCount: Int? = null, interfaceScale: Float = 1f): MonitorOperatorLiveLayout {
     val desqueezed = assist.isVisible(MonitorAssistTool.DESQ)
-    val fill = verticalPicture || (!desqueezed && portraitAspect == PortraitFeedAspect.FILL)
+    val fill = verticalPicture || assist.clean || (!desqueezed && portraitAspect == PortraitFeedAspect.FILL)
     val showsToolbar = mounts(MonitorDisplaySection.TOOL_BAR)
     val showsValues = mounts(MonitorDisplaySection.CAMERA_VALUES)
     val layout = LiveMonitorLayout.fieldMonitor(viewportWidth = viewport.width, viewportHeight = viewport.height,
