@@ -533,9 +533,9 @@ object MonitorLayoutPolicy {
             if (tablet) settings.maxX + SETTINGS_MEDIA_GAP else settings.x,
             if (tablet) cornerTop else settings.maxY + SETTINGS_MEDIA_GAP, button, button,
         )
-        val lock = MonitorRect(12f, cornerTop, button, button)
-        // Gauges share the lock's edge so a 19.5:9 phone's 16:9 picture starts at their trailing edge.
-        val gauges = MonitorRect(lock.x, lock.maxY + landscapeGaugeGap(tablet), 58f, 68f)
+        // 锁键停靠左边缘垂直居中；信号/手机/相机电量簇上移到左上角（原锁位）。
+        val lock = MonitorRect(12f, (h - button) / 2f, button, button)
+        val gauges = MonitorRect(12f, cornerTop, 58f, 68f)
         val statusX = max(77f, anchor.x + 12f)
         val status = MonitorRect(
             statusX, (if (tablet) 4f else 0f) + controlInset,
