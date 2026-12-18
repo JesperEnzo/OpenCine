@@ -287,6 +287,8 @@ data class LiveMonitorLayout(
     /** Operator joystick diameter at chrome scale 1 (Small / Medium / Large). */
     val stickSide: Float = MonitorLayoutPolicy.STICK_SIDE,
     val field: MonitorFieldLayout? = null,
+    /** Clean (DISP 2) mode: the record button and zoom chip use the bottom strip layout. */
+    val clean: Boolean = false,
 ) {
     val onFeed: MonitorRect
         get() = if (picture.width > 1f) picture else feed
@@ -312,6 +314,11 @@ data class LiveMonitorLayout(
                 }
             val zoom = if (portrait) {
                 MonitorLayoutPolicy.portraitZoom(stick)
+            } else if (clean) {
+                // Clean: trail the zoom chip along the bottom values strip, on its right edge.
+                val zw = LiveChromeMetrics.ZOOM
+                val zh = 36f
+                MonitorRect(viewportWidth - 12f - zw, capture.midY - zh / 2f, zw, zh)
             } else {
                 // Landscape: park the zoom chip on the trailing rail, above DISP and centred
                 // on the record button's centre line, instead of beside the (hidden) stick.
@@ -545,6 +552,7 @@ data class LiveMonitorLayout(
             joystick: MonitorJoystickSize = MonitorJoystickSize.MEDIUM,
             valueCount: Int? = null,
             interfaceScale: Float = 1f,
+            clean: Boolean = false,
         ): LiveMonitorLayout {
             LiveChromeMetrics.scale = chromeScale
             val p =
@@ -552,6 +560,7 @@ data class LiveMonitorLayout(
                     viewportWidth, viewportHeight, safeTop, safeLeading, safeBottom, safeTrailing,
                     pictureAspect ?: LiveChromeMetrics.FEED_ASPECT, fill, showsValues,
                     topControlInset, hasDisplayCutout, joystick, valueCount, interfaceScale,
+                    clean = clean,
                 )
             fun slot(rect: MonitorRect) =
                 MonitorRect(rect.x, rect.y, rect.width, rect.height)
@@ -579,6 +588,7 @@ data class LiveMonitorLayout(
                 usesFieldMonitor = true,
                 stickSide = joystick.side,
                 field = p,
+                clean = clean,
             )
         }
 

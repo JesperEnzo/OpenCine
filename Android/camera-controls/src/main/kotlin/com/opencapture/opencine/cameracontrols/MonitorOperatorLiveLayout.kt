@@ -37,7 +37,7 @@ public fun monitorOperatorLiveLayout(viewport: MonitorOperatorViewport, assist: 
         safeLeading = viewport.leading, safeTrailing = viewport.trailing, safeTop = viewport.top, safeBottom = viewport.bottom,
         showsBottomBars = showsToolbar || showsValues, chromeScale = viewport.chromeScale, pictureAspect = pictureAspect,
         hasDisplayCutout = viewport.hasDisplayCutout, fill = fill, showsValues = showsValues, joystick = joystick,
-        valueCount = valueCount)
+        valueCount = valueCount, clean = assist.clean)
     val layout = if (zones == null) base else base.copy(feed = zones.feed,
         picture = if (verticalPicture && zones.feed.height > 1f) portraitVerticalPicture(zones.feed) else zones.feed,
         usesFieldMonitor = true)
@@ -75,7 +75,7 @@ public fun monitorOperatorFieldLayout(viewport: MonitorOperatorViewport, assist:
         safeLeading = viewport.leading, safeTrailing = viewport.trailing, safeTop = viewport.top,
         safeBottom = viewport.bottom, showsBottomBars = showsToolbar || showsValues, chromeScale = viewport.chromeScale,
         pictureAspect = pictureAspect, hasDisplayCutout = viewport.hasDisplayCutout, fill = fill, showsValues = showsValues,
-        valueCount = valueCount, interfaceScale = interfaceScale)
+        valueCount = valueCount, interfaceScale = interfaceScale, clean = assist.clean)
     val field = checkNotNull(layout.field)
     val picture = if (desqueezed) layout.onFeed.fittedContent(assist.presentedAspect(pictureAspect)) else layout.onFeed
     val right = viewport.width - viewport.trailing

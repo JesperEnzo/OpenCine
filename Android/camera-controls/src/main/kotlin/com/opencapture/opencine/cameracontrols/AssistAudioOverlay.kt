@@ -58,9 +58,24 @@ public fun AssistAudioOverlay(state: MonitorAssistState, levels: MonitorAudioMet
     panelPlacement: MonitorAssistPanelPlacement? = null, feed: MonitorScopeRect? = null,
     portraitOverride: Boolean? = null, caption: String? = null, unavailableLabel: String? = null,
     provenance: String? = null, spokenValue: String? = null): Unit {
-    val base = MonitorScopeSize(if (provenance == null) 28f else 104f, 168f)
+    val clean = state.clean
+    val base = if (clean) MonitorScopeSize(168f, 28f)
+        else MonitorScopeSize(if (provenance == null) 28f else 104f, 168f)
     AssistAudioPanel(state, base, canvas, placement, locked, null, panelPlacement, feed,
         portraitOverride) {
+        if (clean) {
+            Box(Modifier.fillMaxSize().clearAndSetSemantics {
+                contentDescription = "Audio levels"
+                if (spokenValue != null) stateDescription = spokenValue
+                else if (levels == null) stateDescription = "Audio levels unavailable"
+            }) {
+                MonitorAudioMeter(levels?.left?.levelDB ?: -60.0, levels?.left?.peakDB ?: -60.0,
+                    levels?.right?.levelDB ?: -60.0, levels?.right?.peakDB ?: -60.0,
+                    MonitorAudioOrientation.HORIZONTAL, showDB = false, modifier = Modifier.matchParentSize())
+                if (levels == null) unavailableLabel?.let { Text(it, style = MonitorTypography.text(6f, FontWeight.Bold),
+                    color = MonitorPalette.muted.copy(alpha = .74f)) }
+            }
+        } else {
         Column(Modifier.fillMaxSize().clearAndSetSemantics {
             contentDescription = "Audio levels"
             if (spokenValue != null) stateDescription = spokenValue
@@ -80,6 +95,7 @@ public fun AssistAudioOverlay(state: MonitorAssistState, levels: MonitorAudioMet
                 else caption?.let { Text(it, style = MonitorTypography.text(8f, FontWeight.Bold),
                     color = MonitorPalette.text.copy(alpha = .72f), maxLines = 2) }
             }
+        }
         }
     }
 }

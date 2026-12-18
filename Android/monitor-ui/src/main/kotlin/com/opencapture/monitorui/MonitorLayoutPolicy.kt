@@ -445,7 +445,7 @@ object MonitorLayoutPolicy {
         sourceAspect: Float = 16f / 9f, fill: Boolean = false, showsValues: Boolean = true,
         topControlInset: Float = 0f, hasDisplayCutout: Boolean = false,
         joystick: MonitorJoystickSize = MonitorJoystickSize.MEDIUM, valueCount: Int? = null,
-        interfaceScale: Float = 1f,
+        interfaceScale: Float = 1f, clean: Boolean = false,
     ): MonitorFieldLayout {
         val valuesScale = clampedInterfaceScale(interfaceScale)
         val w = max(1f, width)
@@ -554,14 +554,25 @@ object MonitorLayoutPolicy {
         )
         val stick = landscapeStick(w, floor, rec, safeTrailing, joystick.side)
         val zoom = landscapeZoom(stick)
-        val gimbal = landscapeGimbal(stick, zoom)
+        // Clean mode: shrink the record button and centre it on the bottom values strip;
+        // park the zoom chip on the strip's trailing edge instead of the trailing rail.
+        val cleanRecord = if (clean) {
+            val r = 48f
+            MonitorRect((w - r) / 2f, valuesY + valuesH / 2f - r / 2f, r, r)
+        } else record
+        val cleanZoom = if (clean) {
+            val zw = LiveChromeMetrics.ZOOM_CHIP_DP
+            val zh = 36f
+            MonitorRect(w - 12f - zw, valuesY + valuesH / 2f - zh / 2f, zw, zh)
+        } else zoom
+        val gimbal = landscapeGimbal(stick, cleanZoom)
         val compass = headTrack(stick, zoom)
         val focusReset = MonitorRect(
             max(safeLeading + 8f, stick.x - 50f), stick.maxY - 40f, 40f, 40f,
         )
         return MonitorFieldLayout(
-            viewport, picture, status, values, system, lock, gauges, settings, media, record, display,
-            assists, stick, zoom, gimbal, compass, MonitorRect(0f, 0f, 0f, 0f), focusReset,
+            viewport, picture, status, values, system, lock, gauges, settings, media, cleanRecord, display,
+            assists, stick, cleanZoom, gimbal, compass, MonitorRect(0f, 0f, 0f, 0f), focusReset,
             false, tablet, fill, floor, interfaceScale = valuesScale,
         )
     }
