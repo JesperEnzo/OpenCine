@@ -268,10 +268,10 @@ public fun <P> MonitorOperatorSettingsScreen(shell: ShellModel, brand: String, a
     val configuration = MonitorOperatorSettingsConfiguration(
         brand = brand, isLive = live, phase = phase, close = shell::dismissCover,
         disconnect = if (live) shell::close else null, feedback = {},
-        link = MonitorSettingsLinkSource(transport = if (live) "Connected" else "Not connected",
-            transportHelp = "How this phone reaches the camera.", phase = phase,
-            phaseHelp = "The camera this monitor shows.", healthTitle = "Link Health",
-            healthCaption = if (live) "Live" else "No live path.", score = null),
+        link = MonitorSettingsLinkSource(transport = if (live) "已连接" else "未连接",
+            transportHelp = "本机连接相机的方式。", phase = phase,
+            phaseHelp = "本监看画面显示的相机。", healthTitle = "链路健康",
+            healthCaption = if (live) "实时画面" else "无实时链路。", score = null),
         sharing = null, sharingSubtitle = null, sharingRail = null,
         controls = MonitorSettingsControlsSource(preferences.recordConfirmation, { write { preferences.recordConfirmation = it } },
             preferences.haptics, { write { preferences.haptics = it } },
@@ -279,8 +279,8 @@ public fun <P> MonitorOperatorSettingsScreen(shell: ShellModel, brand: String, a
             keepAwakeHelp = MonitorSettingsCopy.keepScreenAwake),
         cache = cache,
         support = MonitorSettingsSupportSource(report = actions.reportProblem, actions = listOf(
-            MonitorSupportAction("support.diagnostics", "Diagnostics", actionTitle = "Share",
-                accessibilityLabel = "Share Diagnostics", action = actions.diagnostics))),
+            MonitorSupportAction("support.diagnostics", "诊断", actionTitle = "分享",
+                accessibilityLabel = "分享诊断信息", action = actions.diagnostics))),
         legal = legal,
         cameraPresets = cameraPresets,
     )

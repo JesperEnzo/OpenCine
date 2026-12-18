@@ -61,13 +61,13 @@ import com.opencapture.monitorui.monitorTabStrip
 public enum class MonitorSettingsTab(
     public val title: String, public val subtitle: String, public val pill: String, public val rail: String,
 ) {
-    LINK("Link", "Connection state and link behavior.", "LIVE", "Connection"),
-    SHARING("Sharing", "Coming soon.", "SHARE", "Coming soon"),
-    ASSIST("View Assist", "Behavior for live-view tools.", "ASSIST", "Scopes & overlays"),
-    CONTROLS("Controls", "Touch behavior and safety.", "TOUCH", "Dials and safety"),
-    DISPLAY("Display", "Live view buttons and chrome.", "VISIBILITY", "Live view"),
-    STORAGE("Storage", "Local cache and integrations.", "DATA", "Cache & accounts"),
-    SYSTEM("System", "App-level behavior.", "APP", "App behavior"),
+    LINK("链路", "连接状态与链路行为。", "LIVE", "连接"),
+    SHARING("分享", "即将推出。", "SHARE", "即将推出"),
+    ASSIST("辅助工具", "监看工具的行为设置。", "ASSIST", "标尺与叠加层"),
+    CONTROLS("控制", "触控行为与安全。", "TOUCH", "拨盘与安全"),
+    DISPLAY("显示", "监看按钮与界面元素。", "VISIBILITY", "监看画面"),
+    STORAGE("存储", "本地缓存与集成。", "DATA", "缓存与账户"),
+    SYSTEM("系统", "应用级行为。", "APP", "应用行为"),
 }
 
 /** Actual operator page navigation, session actions and content scroll ownership. */

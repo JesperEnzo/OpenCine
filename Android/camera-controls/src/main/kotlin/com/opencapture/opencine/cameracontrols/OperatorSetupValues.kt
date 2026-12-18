@@ -37,12 +37,12 @@ object OperatorLinkHealth {
     fun score(bars: Int): Int = MonitorLinkHealth.score(bars)
 
     fun caption(isLive: Boolean, bars: Int): String {
-        if (!isLive) return "No live path."
-        if (bars <= 0) return "Waiting for the link."
+        if (!isLive) return "无实时链路。"
+        if (bars <= 0) return "等待链路建立…"
         return when (MonitorLinkHealth.band(score(bars))) {
-            MonitorLinkHealth.Band.STABLE -> "Link is clean. · Stable"
-            MonitorLinkHealth.Band.WATCH -> "Some loss on the link. · Watch"
-            MonitorLinkHealth.Band.POOR -> "Link is weak. · Poor"
+            MonitorLinkHealth.Band.STABLE -> "链路良好 · 稳定"
+            MonitorLinkHealth.Band.WATCH -> "链路有丢包 · 留意"
+            MonitorLinkHealth.Band.POOR -> "链路较弱 · 较差"
         }
     }
 
@@ -70,41 +70,41 @@ object OperatorLinkHealth {
 
 fun connectionPhaseLabel(phase: ConnectionPhase, failure: String?): String =
     when (phase) {
-        ConnectionPhase.IDLE -> "Idle"
-        ConnectionPhase.SCANNING -> "Scanning for camera…"
-        ConnectionPhase.CONNECTING_GATT -> "Connecting (Bluetooth)…"
-        ConnectionPhase.PAIRING -> "Pairing…"
-        ConnectionPhase.AWAITING_APPROVAL -> "Approve on the camera screen"
-        ConnectionPhase.READING_WIFI_CREDS -> "Reading Wi-Fi credentials…"
-        ConnectionPhase.JOINING_WIFI -> "Joining camera Wi-Fi…"
-        ConnectionPhase.OPENING_DATALINK -> "Opening datalink…"
-        ConnectionPhase.LIVE -> "Connected"
+        ConnectionPhase.IDLE -> "空闲"
+        ConnectionPhase.SCANNING -> "正在扫描相机…"
+        ConnectionPhase.CONNECTING_GATT -> "正在连接（蓝牙）…"
+        ConnectionPhase.PAIRING -> "配对中…"
+        ConnectionPhase.AWAITING_APPROVAL -> "请在相机屏幕上确认"
+        ConnectionPhase.READING_WIFI_CREDS -> "读取 Wi-Fi 凭据…"
+        ConnectionPhase.JOINING_WIFI -> "正在加入相机 Wi-Fi…"
+        ConnectionPhase.OPENING_DATALINK -> "正在打开数据链路…"
+        ConnectionPhase.LIVE -> "已连接"
         ConnectionPhase.FAILED ->
-            if (failure.isNullOrBlank()) "Failed" else "Failed: $failure"
+            if (failure.isNullOrBlank()) "失败" else "失败：$failure"
     }
 
 /** The assists a clean view can keep pinned, by stored key. */
 enum class CleanPinTool(val key: String, val title: String) {
     LUT("LUT", "LUT"),
-    PEAKING("PEAK", "Peaking"),
-    FALSE_COLOR("FALSE", "False Color"),
-    ZEBRA("ZEBRA", "Zebra"),
-    WAVEFORM("WAVE", "Waveform"),
-    PARADE("PARADE", "Parade"),
-    HISTOGRAM("HISTO", "Histogram"),
-    VECTORSCOPE("VECTOR", "Vectorscope"),
-    TRAFFIC_LIGHTS("LIGHTS", "Traffic Lights"),
-    ND("ND", "ND Suggestion"),
-    GUIDES("GUIDES", "Guides"),
-    GRID("GRID", "Grid"),
-    CROSSHAIR("CROSS", "Crosshair"),
-    DESQUEEZE("DESQ", "Anamorphic Desqueeze"),
-    MIRROR("MIRROR", "Mirror"),
-    AUDIO("AUDIO", "Audio Levels"),
+    PEAKING("PEAK", "峰值对焦"),
+    FALSE_COLOR("FALSE", "伪色"),
+    ZEBRA("ZEBRA", "斑马线"),
+    WAVEFORM("WAVE", "波形图"),
+    PARADE("PARADE", "分量示波器"),
+    HISTOGRAM("HISTO", "直方图"),
+    VECTORSCOPE("VECTOR", "矢量示波器"),
+    TRAFFIC_LIGHTS("LIGHTS", "交通灯"),
+    ND("ND", "ND 建议"),
+    GUIDES("GUIDES", "参考线"),
+    GRID("GRID", "网格"),
+    CROSSHAIR("CROSS", "十字准线"),
+    DESQUEEZE("DESQ", "宽银幕还原"),
+    MIRROR("MIRROR", "镜像"),
+    AUDIO("AUDIO", "音频电平"),
 }
 
 /** The cache size line: the shared decimal byte label, "Empty" for nothing cached. */
-fun formatCacheSize(bytes: Long): String = if (bytes <= 0L) "Empty" else MediaClipFormatting.byteLabel(bytes)
+fun formatCacheSize(bytes: Long): String = if (bytes <= 0L) "空" else MediaClipFormatting.byteLabel(bytes)
 
 fun formatAppVersion(versionName: String, versionCode: Long): String = "$versionName ($versionCode)"
 
