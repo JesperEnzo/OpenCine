@@ -87,8 +87,9 @@ public fun MonitorScreen(control: MonitorControlModel, layout: MonitorFieldLayou
             // Clean centres the readouts on the strip's mid-line (aligned with the zoom chip);
             // non-clean keeps the original bottom-aligned strip.
             val captureAlign = if (layout.clean) Alignment.Center else Alignment.BottomCenter
+            val captureWrap = if (layout.clean) Alignment.CenterVertically else Alignment.Bottom
             Box(Modifier.frame(layout.values).scaledFromBottom(layout.interfaceScale)
-                .wrapContentHeight(align = if (layout.clean) Alignment.Center else Alignment.Bottom, unbounded = true)
+                .wrapContentHeight(align = captureWrap, unbounded = true)
                 .visible(commonVisible && !presentation.captureHidden, dim * if (presentation.locked) .4f else 1f).then(commonAccessibility),
                 contentAlignment = captureAlign) { capture(commonInteractive && !presentation.locked && presentation.captureInteractive && !presentation.captureHidden) }
         }
