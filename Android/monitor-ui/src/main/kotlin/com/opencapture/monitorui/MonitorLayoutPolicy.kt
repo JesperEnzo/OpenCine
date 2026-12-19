@@ -396,8 +396,14 @@ object MonitorLayoutPolicy {
 
     fun recordSize(tablet: Boolean): Float = if (tablet) 84f else 70f
 
-    /** Diameter (dp) of the centred record button in clean mode; the bottom strip reserves this width at its centre. */
+    /** Diameter (dp) of the centred record button in clean mode. */
     const val CLEAN_RECORD_DP = 30f
+
+    /**
+     * Width (dp) reserved at the centre of the clean bottom strip for the record button,
+     * adding a gap on each side so the ring never overlaps a readout tile.
+     */
+    const val CLEAN_RECORD_RESERVE_DP = CLEAN_RECORD_DP + 24f
 
     /** FieldMonitorLayout landscape stick: leading of the record well, on the values floor. */
     fun landscapeStick(
@@ -557,7 +563,9 @@ object MonitorLayoutPolicy {
         // Clean: strip spans nearly the full width (small side inset, not the record/rail gutter)
         // and parks at the very bottom of the letterbox so readouts stay off the feed.
         val cleanSide = if (clean) 12f else side
-        val cleanValues = if (clean) MonitorRect(cleanSide, h - 20f, max(0f, w - cleanSide * 2f), cleanBarH) else baseValues
+        // Park the single-line strip centred vertically inside the 24dp bottom letterbox,
+        // nudged down so the readouts sit on the bar's mid-line rather than its top edge.
+        val cleanValues = if (clean) MonitorRect(cleanSide, h - 15f, max(0f, w - cleanSide * 2f), cleanBarH) else baseValues
         val valuesMidY = cleanValues.midY
         val floor = valuesY - 8f
         val assistHeight = button * 2f + 8f + ASSIST_SPACING

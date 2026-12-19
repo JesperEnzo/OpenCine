@@ -101,7 +101,8 @@ public fun MonitorOperatorCaptureStrip(source: MonitorOperatorCaptureSource, sta
             locked = false, onDismiss = {}, maxHeightDp = maximum, preview = preview, portrait = portrait,
             shutterAngleSettling = source.shutterAngleSettling) },
         onQuickActiveChange = onQuickActiveChange, quickBottomClearanceDp = quickBottomClearanceDp,
-        centerReserveDp = if (clean) com.opencapture.monitorui.MonitorLayoutPolicy.CLEAN_RECORD_DP else 0f,
+        centerReserveDp = if (clean) com.opencapture.monitorui.MonitorLayoutPolicy.CLEAN_RECORD_RESERVE_DP else 0f,
+        clean = clean,
         onOpen = { if (it == METER) metering?.perform() else onOpen(LiveSheet.valueOf(it)) })
 }
 
