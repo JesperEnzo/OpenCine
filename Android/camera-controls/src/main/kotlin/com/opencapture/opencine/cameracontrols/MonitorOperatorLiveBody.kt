@@ -570,9 +570,9 @@ internal fun <K, S, M, N> MonitorOperatorLiveComposition(
             val systemVisibility = MonitorSystemControlsVisibility(sections.lock in mounted || locked || returnToStage != null,
                 sections.settings in mounted, sections.media in mounted, sections.record in mounted, sections.display == null || sections.display in mounted)
                 .resolved(locked, control.isRecording, borrowed)
-            // Clean keeps only the record button on the bottom strip; lock, settings, media and the
-            // DISP rail control are retired so the feed stays unobstructed.
-            val cleanVisibility = if (clean) systemVisibility.copy(lock = false, settings = false, media = false, display = false)
+            // Clean retires the record button along with lock, settings, media and the DISP rail
+            // control; the six readouts run left-to-right and the zoom keeps its trailing slot.
+            val cleanVisibility = if (clean) systemVisibility.copy(lock = false, settings = false, media = false, display = false, record = false)
             else systemVisibility
             MonitorSystemControls(layout, cleanVisibility,
                 capturePresented = panel != null || state.preview != null,

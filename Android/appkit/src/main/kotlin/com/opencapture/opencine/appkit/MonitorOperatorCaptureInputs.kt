@@ -384,7 +384,7 @@ private class CaptureReadoutActions(
                     if (!active && owner.active == null) state.clearPreview()
                 }
             }, quickBottomClearanceDp = if (layout.portrait) layout.viewport.height - layout.system.y + 12f else 0f,
-            centerReserveDp = if (clean) MonitorLayoutPolicy.CLEAN_RECORD_RESERVE_DP else 0f,
+            centerReserveDp = 0f,
             clean = clean,
             gestureOwner = owner,
             columns = inputs.columns, corner = corner, onHold = { id -> actions[id]?.hold }, onOpen = { id ->

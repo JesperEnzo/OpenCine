@@ -155,38 +155,18 @@ fun MonitorCameraValues(values: List<MonitorValue>, enabled: Boolean, portrait: 
         Column(verticalArrangement = Arrangement.spacedBy(if (grid) 10.dp else 8.dp)) {
             values.chunked(columnCount).forEachIndexed { rowIndex, row ->
                 if (clean) {
-                    // Clean single-line strip: split evenly left/right of the centred record
-                    // reserve. Left cluster hugs the leading edge, right cluster the trailing
-                    // edge; both clusters centre on the record/zoom baseline so nothing overlaps.
-                    val half = row.size / 2
-                    Row(Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
-                        Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
-                            Row(horizontalArrangement = Arrangement.spacedBy(gap.dp)) {
-                                row.forEachIndexed { column, item ->
-                                    if (column >= half) return@forEachIndexed
-                                    val tileWidth = rowWidths[rowIndex * columnCount + column]
-                                    MonitorCameraValueTile(item,
-                                        Modifier.width(tileWidth.dp).heightIn(min = 34.dp),
-                                        valueStyle, labelStyle, enabled, owner, itemModifier, quickControl, onQuickCommit,
-                                        quickPreview, notifyQuickActive, quickBottomClearanceDp, onHold, onOpen, fromTop = false,
-                                        singleLine = true)
-                                }
-                            }
-                        }
-                        if (centerReserveDp > 0f) Box(Modifier.width(centerReserveDp.dp))
-                        Box(Modifier.weight(1f).padding(end = (LiveChromeMetrics.ZOOM_CHIP_DP + 12f).dp),
-                            contentAlignment = Alignment.CenterEnd) {
-                            Row(horizontalArrangement = Arrangement.spacedBy(gap.dp)) {
-                                row.drop(half).forEachIndexed { column, item ->
-                                    val tileWidth = rowWidths[rowIndex * columnCount + half + column]
-                                    MonitorCameraValueTile(item,
-                                        Modifier.width(tileWidth.dp).heightIn(min = 34.dp),
-                                        valueStyle, labelStyle, enabled, owner, itemModifier, quickControl, onQuickCommit,
-                                        quickPreview, notifyQuickActive, quickBottomClearanceDp, onHold, onOpen, fromTop = false,
-                                        singleLine = true)
-                                }
-                            }
+                    // Clean single-line strip: the record button is retired, so all readouts run
+                    // left-to-right from the leading edge; the zoom chip keeps its trailing slot.
+                    Row(Modifier.fillMaxWidth().padding(end = (LiveChromeMetrics.ZOOM_CHIP_DP + 12f).dp),
+                        horizontalArrangement = Arrangement.spacedBy(gap.dp),
+                        verticalAlignment = Alignment.CenterVertically) {
+                        row.forEachIndexed { column, item ->
+                            val tileWidth = rowWidths[rowIndex * columnCount + column]
+                            MonitorCameraValueTile(item,
+                                Modifier.width(tileWidth.dp).heightIn(min = 34.dp),
+                                valueStyle, labelStyle, enabled, owner, itemModifier, quickControl, onQuickCommit,
+                                quickPreview, notifyQuickActive, quickBottomClearanceDp, onHold, onOpen, fromTop = false,
+                                singleLine = true)
                         }
                     }
                 } else {

@@ -83,10 +83,15 @@ public fun MonitorScreen(control: MonitorControlModel, layout: MonitorFieldLayou
         }
         if (presentation.powerMounted) Box(Modifier.frame(layout.telemetry).visible(commonVisible, dim).then(commonAccessibility),
             contentAlignment = if (layout.portrait && !layout.tablet) Alignment.TopEnd else Alignment.TopStart) { power(commonInteractive) }
-        if (presentation.captureMounted) Box(Modifier.frame(layout.values).scaledFromBottom(layout.interfaceScale)
-            .wrapContentHeight(align = Alignment.Bottom, unbounded = true)
-            .visible(commonVisible && !presentation.captureHidden, dim * if (presentation.locked) .4f else 1f).then(commonAccessibility),
-            contentAlignment = Alignment.BottomCenter) { capture(commonInteractive && !presentation.locked && presentation.captureInteractive && !presentation.captureHidden) }
+        if (presentation.captureMounted) {
+            // Clean centres the readouts on the strip's mid-line (aligned with the zoom chip);
+            // non-clean keeps the original bottom-aligned strip.
+            val captureAlign = if (layout.clean) Alignment.Center else Alignment.BottomCenter
+            Box(Modifier.frame(layout.values).scaledFromBottom(layout.interfaceScale)
+                .wrapContentHeight(align = if (layout.clean) Alignment.Center else Alignment.Bottom, unbounded = true)
+                .visible(commonVisible && !presentation.captureHidden, dim * if (presentation.locked) .4f else 1f).then(commonAccessibility),
+                contentAlignment = captureAlign) { capture(commonInteractive && !presentation.locked && presentation.captureInteractive && !presentation.captureHidden) }
+        }
         Box(Modifier.fillMaxSize().visible(commonVisible, dim).then(commonAccessibility)
             .zIndex(if (presentation.capturePresented) 11f else 0f)) { system(commonInteractive) }
         MonitorCameraRecordingBorder(control, presentation.visible && presentation.recordingBorder, recording)

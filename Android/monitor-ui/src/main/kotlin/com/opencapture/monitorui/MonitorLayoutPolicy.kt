@@ -578,8 +578,9 @@ object MonitorLayoutPolicy {
         // Clean mode: shrink the record button and centre it on the bottom values strip;
         // park the zoom chip on the strip's trailing edge instead of the trailing rail.
         val cleanRecord = if (clean) {
-            val r = CLEAN_RECORD_DP
-            MonitorRect((w - r) / 2f, valuesMidY - r / 2f, r, r)
+            // Clean: the record button is retired from the bottom strip; the six readouts run
+            // left-to-right and the zoom chip keeps its trailing-edge slot.
+            MonitorRect(0f, 0f, 0f, 0f)
         } else record
         val cleanZoom = if (clean) {
             val zw = LiveChromeMetrics.ZOOM_CHIP_DP
