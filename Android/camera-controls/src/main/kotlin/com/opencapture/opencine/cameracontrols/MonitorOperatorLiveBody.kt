@@ -645,7 +645,7 @@ internal fun <K, S, M, N> MonitorOperatorLiveComposition(
                         paradeIntensityScale = assists?.paradeIntensityScale ?: 1.0,
                         placementPaddingDp = assists?.panelPlacement?.movementInsetDp ?: 8f,
                         focusLayer = { cameraViews.focusMarks?.invoke() })
-                    if (audio != null && MonitorAssistTool.AUDIO in renderedTools) {
+                    if (!clean && audio != null && MonitorAssistTool.AUDIO in renderedTools) {
                         val canvas = layout.viewport
                         val clamp = if (clean) layout.values else (scopePlacement ?: viewport)
                         with(density) {

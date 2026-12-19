@@ -151,34 +151,66 @@ fun MonitorCameraValues(values: List<MonitorValue>, enabled: Boolean, portrait: 
         val gap = if (grid) 14f else ((maxWidth.value - centerReserveDp - rowWidths.sum()) / (values.size - 1).coerceAtLeast(1)).coerceIn(16f, 34f)
         Column(verticalArrangement = Arrangement.spacedBy(if (grid) 10.dp else 8.dp)) {
             values.chunked(columnCount).forEachIndexed { rowIndex, row ->
-                Row(Modifier.then(if (grid) Modifier.fillMaxWidth() else Modifier.horizontalScroll(rememberScrollState()).widthIn(min = rowWidth)),
-                    horizontalArrangement = Arrangement.spacedBy(gap.dp, Alignment.CenterHorizontally), verticalAlignment = Alignment.Bottom) {
-                    // Clean single-line strip: the last two readouts (FOCUS, AUDIO) ride the right
-                    // of the centre reserve; everything else sits left. Non-clean keeps the mid split.
-                    val half = if (clean) (row.size - 2).coerceAtLeast(1) else row.size / 2
-                    row.forEachIndexed { column, item ->
-                        // Clean split: the left row renders only the leading half; the trailing half is
-                        // appended after the centre reserve below. Non-clean keeps the original whole-row pass.
-                        if (clean && column >= half) return@forEachIndexed
-                        val tileWidth = rowWidths[rowIndex * columnCount + column]
-                        MonitorCameraValueTile(item,
-                            Modifier.then(if (grid) Modifier.weight(1f) else Modifier.width(tileWidth.dp))
-                                .heightIn(min = if (grid) 32.dp else 34.dp),
-                            valueStyle, labelStyle, enabled, owner, itemModifier, quickControl, onQuickCommit,
-                            quickPreview, notifyQuickActive, quickBottomClearanceDp, onHold, onOpen, fromTop = false,
-                            singleLine = clean)
+                if (clean) {
+                    // Clean single-line strip: split evenly left/right of the centred record
+                    // reserve. Left cluster hugs the leading edge, right cluster the trailing
+                    // edge; both clusters centre on the record/zoom baseline so nothing overlaps.
+                    val half = row.size / 2
+                    Row(Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
+                        Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
+                            Row(horizontalArrangement = Arrangement.spacedBy(gap.dp)) {
+                                row.forEachIndexed { column, item ->
+                                    if (column >= half) return@forEachIndexed
+                                    val tileWidth = rowWidths[rowIndex * columnCount + column]
+                                    MonitorCameraValueTile(item,
+                                        Modifier.width(tileWidth.dp).heightIn(min = 34.dp),
+                                        valueStyle, labelStyle, enabled, owner, itemModifier, quickControl, onQuickCommit,
+                                        quickPreview, notifyQuickActive, quickBottomClearanceDp, onHold, onOpen, fromTop = false,
+                                        singleLine = true)
+                                }
+                            }
+                        }
+                        if (centerReserveDp > 0f) Box(Modifier.width(centerReserveDp.dp))
+                        Box(Modifier.weight(1f).padding(end = LiveChromeMetrics.ZOOM_CHIP_DP + 8f),
+                            contentAlignment = Alignment.CenterEnd) {
+                            Row(horizontalArrangement = Arrangement.spacedBy(gap.dp)) {
+                                row.drop(half).forEachIndexed { column, item ->
+                                    val tileWidth = rowWidths[rowIndex * columnCount + half + column]
+                                    MonitorCameraValueTile(item,
+                                        Modifier.width(tileWidth.dp).heightIn(min = 34.dp),
+                                        valueStyle, labelStyle, enabled, owner, itemModifier, quickControl, onQuickCommit,
+                                        quickPreview, notifyQuickActive, quickBottomClearanceDp, onHold, onOpen, fromTop = false,
+                                        singleLine = true)
+                                }
+                            }
+                        }
                     }
-                    if (centerReserveDp > 0f) Box(Modifier.width(centerReserveDp.dp))
-                    row.drop(half).forEachIndexed { column, item ->
-                        val tileWidth = rowWidths[rowIndex * columnCount + half + column]
-                        MonitorCameraValueTile(item,
-                            Modifier.then(if (grid) Modifier.weight(1f) else Modifier.width(tileWidth.dp))
-                                .heightIn(min = if (grid) 32.dp else 34.dp),
-                            valueStyle, labelStyle, enabled, owner, itemModifier, quickControl, onQuickCommit,
-                            quickPreview, notifyQuickActive, quickBottomClearanceDp, onHold, onOpen, fromTop = false,
-                            singleLine = clean)
+                } else {
+                    Row(Modifier.then(if (grid) Modifier.fillMaxWidth() else Modifier.horizontalScroll(rememberScrollState()).widthIn(min = rowWidth)),
+                        horizontalArrangement = Arrangement.spacedBy(gap.dp, Alignment.CenterHorizontally), verticalAlignment = Alignment.Bottom) {
+                        val half = row.size / 2
+                        row.forEachIndexed { column, item ->
+                            val tileWidth = rowWidths[rowIndex * columnCount + column]
+                            MonitorCameraValueTile(item,
+                                Modifier.then(if (grid) Modifier.weight(1f) else Modifier.width(tileWidth.dp))
+                                    .heightIn(min = if (grid) 32.dp else 34.dp),
+                                valueStyle, labelStyle, enabled, owner, itemModifier, quickControl, onQuickCommit,
+                                quickPreview, notifyQuickActive, quickBottomClearanceDp, onHold, onOpen, fromTop = false,
+                                singleLine = false)
+                        }
+                        if (centerReserveDp > 0f) Box(Modifier.width(centerReserveDp.dp))
+                        row.drop(half).forEachIndexed { column, item ->
+                            val tileWidth = rowWidths[rowIndex * columnCount + half + column]
+                            MonitorCameraValueTile(item,
+                                Modifier.then(if (grid) Modifier.weight(1f) else Modifier.width(tileWidth.dp))
+                                    .heightIn(min = if (grid) 32.dp else 34.dp),
+                                valueStyle, labelStyle, enabled, owner, itemModifier, quickControl, onQuickCommit,
+                                quickPreview, notifyQuickActive, quickBottomClearanceDp, onHold, onOpen, fromTop = false,
+                                singleLine = false)
+                        }
+                        if (grid) repeat(columnCount - row.size) { Box(Modifier.weight(1f)) }
                     }
-                    if (grid) repeat(columnCount - row.size) { Box(Modifier.weight(1f)) }
                 }
             }
         }

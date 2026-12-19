@@ -42,15 +42,12 @@ fun AssistAudioOverlay(state: MonitorAssistState, left: AudioMeterReading, right
     onOpenOptions: ((MonitorRect) -> Unit)? = null,
     panelPlacement: MonitorAssistPanelPlacement? = null, feed: MonitorScopeRect? = null,
     portraitOverride: Boolean? = null) {
-    val clean = state.clean
-    val base = if (clean) MonitorScopeSize(168f, 28f)
-        else MonitorScopeSize(MonitorAudioMetrics.panelWidth(state.audioOrientation),
-            MonitorAudioMetrics.panelHeight(state.audioOrientation))
+    val base = MonitorScopeSize(MonitorAudioMetrics.panelWidth(state.audioOrientation),
+        MonitorAudioMetrics.panelHeight(state.audioOrientation))
     AssistAudioPanel(state, base, canvas, placement, locked, onOpenOptions, panelPlacement, feed,
         portraitOverride) {
         MonitorAudioMeter(left.levelDB, left.peakDB, right.levelDB, right.peakDB,
-            if (clean) MonitorAudioOrientation.HORIZONTAL else state.audioOrientation,
-            if (clean) false else state.audioShowDB, Modifier.fillMaxSize())
+            state.audioOrientation, state.audioShowDB, Modifier.fillMaxSize())
     }
 }
 

@@ -683,7 +683,7 @@ fun AssistOverlayLayer(
                 }
             }
         }
-        if (!playback && audioChannels != null && shown(MonitorAssistTool.AUDIO)) {
+        if (!playback && !state.clean && audioChannels != null && shown(MonitorAssistTool.AUDIO)) {
             val channels = audioChannels
             val audioPlacement = audioPlacementFrame?.let { frame -> with(density) {
                 val inset = 8.dp.toPx()
