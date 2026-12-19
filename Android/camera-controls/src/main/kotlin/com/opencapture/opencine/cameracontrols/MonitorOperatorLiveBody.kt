@@ -565,7 +565,7 @@ internal fun <K, S, M, N> MonitorOperatorLiveComposition(
             com.opencapture.opencine.appkit.MonitorOperatorCaptureStrip(captureInputs, control, state, source,
                 enabled = accepts && interactive, commandEnabled = !readOnly,
                 currentSource = ::currentSource, layout = layout, modifier = edit(sections.capture),
-                onCaptureFrame = onCaptureFrame, excluded = cornerKeys)
+                onCaptureFrame = onCaptureFrame, excluded = cornerKeys, clean = clean)
         }, system = { accepts ->
             val systemVisibility = MonitorSystemControlsVisibility(sections.lock in mounted || locked || returnToStage != null,
                 sections.settings in mounted, sections.media in mounted, sections.record in mounted, sections.display == null || sections.display in mounted)

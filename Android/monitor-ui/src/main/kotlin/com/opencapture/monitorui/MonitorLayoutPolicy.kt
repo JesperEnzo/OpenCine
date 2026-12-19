@@ -92,6 +92,7 @@ data class MonitorFieldLayout(
      * `FieldMonitorLayout.interfaceScale`.
      */
     val interfaceScale: Float = 1f,
+    val clean: Boolean = false,
 ) {
     /**
      * The app status badge slot, clear of the lock, the gauges and the status row in either
@@ -395,6 +396,9 @@ object MonitorLayoutPolicy {
 
     fun recordSize(tablet: Boolean): Float = if (tablet) 84f else 70f
 
+    /** Diameter (dp) of the centred record button in clean mode; the bottom strip reserves this width at its centre. */
+    const val CLEAN_RECORD_DP = 30f
+
     /** FieldMonitorLayout landscape stick: leading of the record well, on the values floor. */
     fun landscapeStick(
         width: Float, floor: Float, recordSize: Float, safeTrailing: Float, side: Float = STICK_SIDE,
@@ -550,7 +554,10 @@ object MonitorLayoutPolicy {
         // so neither row overlaps the feed. Single-line strip keeps the bar slim.
         val cleanBarH = 20f
         val cleanStatus = if (clean) MonitorRect(0f, 2f, w, cleanBarH) else baseStatus
-        val cleanValues = if (clean) MonitorRect(side, h - 22f, max(0f, w - side * 2f), cleanBarH) else baseValues
+        // Clean: strip spans nearly the full width (small side inset, not the record/rail gutter)
+        // and parks at the very bottom of the letterbox so readouts stay off the feed.
+        val cleanSide = if (clean) 12f else side
+        val cleanValues = if (clean) MonitorRect(cleanSide, h - 20f, max(0f, w - cleanSide * 2f), cleanBarH) else baseValues
         val valuesMidY = cleanValues.midY
         val floor = valuesY - 8f
         val assistHeight = button * 2f + 8f + ASSIST_SPACING
@@ -563,7 +570,7 @@ object MonitorLayoutPolicy {
         // Clean mode: shrink the record button and centre it on the bottom values strip;
         // park the zoom chip on the strip's trailing edge instead of the trailing rail.
         val cleanRecord = if (clean) {
-            val r = 48f
+            val r = CLEAN_RECORD_DP
             MonitorRect((w - r) / 2f, valuesMidY - r / 2f, r, r)
         } else record
         val cleanZoom = if (clean) {
@@ -579,7 +586,7 @@ object MonitorLayoutPolicy {
         return MonitorFieldLayout(
             viewport, picture, cleanStatus, cleanValues, system, lock, gauges, settings, media, cleanRecord, display,
             assists, stick, cleanZoom, gimbal, compass, MonitorRect(0f, 0f, 0f, 0f), focusReset,
-            false, tablet, fill, floor, interfaceScale = valuesScale,
+            false, tablet, fill, floor, interfaceScale = valuesScale, clean = clean,
         )
     }
 

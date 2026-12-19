@@ -101,7 +101,7 @@ fun MonitorStatusChrome(layout: MonitorFieldLayout, status: MonitorStatusPresent
                 maxOf(layout.status.height, LocalViewConfiguration.current.minimumTouchTargetSize.height.value), layout.status.y,
                 minimumOccupiedTop,
                 recording = { if (showsRecording) MonitorRecordingReadout(status, recordingModifier) },
-                clock = { if (showsTimecode) MonitorClock(status.timecode, layout.tablet, clockModifier, placeholder = status.timecodePlaceholder) },
+                clock = { if (showsTimecode) MonitorClock(status.timecode, layout.tablet, clockModifier, small = layout.clean, placeholder = status.timecodePlaceholder) },
                 format = { Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(
                     (LocalMonitorPortraitPrimaryFit.current?.spacing ?: 8f).dp)) { format(); color() } })
         } else {
@@ -122,7 +122,7 @@ fun MonitorStatusChrome(layout: MonitorFieldLayout, status: MonitorStatusPresent
                     if (showsRecording || showsTimecode) Row(Modifier.monitorReadoutShadow(),
                         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         if (showsRecording) MonitorRecordingReadout(status, recordingModifier)
-                        if (showsTimecode) MonitorClock(status.timecode, layout.tablet, clockModifier, placeholder = status.timecodePlaceholder)
+                        if (showsTimecode) MonitorClock(status.timecode, layout.tablet, clockModifier, small = layout.clean, placeholder = status.timecodePlaceholder)
                     }
                     // Measured before the leading readouts, so its tiles keep their natural widths.
                     corner?.invoke()
@@ -211,6 +211,7 @@ private fun MonitorPortraitStatusRow(minimumHeight: Float, availableTop: Float, 
 @Composable
 fun MonitorClock(
     timecode: String?, tablet: Boolean = false, modifier: Modifier = Modifier, compact: Boolean = false,
+    small: Boolean = false,
     placeholder: String = MonitorTimecodeFormat.placeholder(frames = false),
 ) {
     val fontSizeOverride = LocalMonitorPortraitPrimaryFit.current?.clockSize
@@ -219,7 +220,7 @@ fun MonitorClock(
     Text(buildAnnotatedString {
         withStyle(SpanStyle(color = MonitorPalette.text)) { append(base) }
         withStyle(SpanStyle(color = MonitorPalette.accent)) { append(accent) }
-    }, style = MonitorTypography.readout(fontSizeOverride ?: (if (compact) 15f else if (tablet) 25f else 23f), FontWeight.Medium)
+    }, style = MonitorTypography.readout(fontSizeOverride ?: (if (compact) 15f else if (small) 17f else if (tablet) 25f else 23f), FontWeight.Medium)
         .let { if (fontSizeOverride != null) it.copy(letterSpacing = (LocalMonitorPortraitPrimaryFit.current?.tracking ?: 0f).sp) else it },
         maxLines = 1, softWrap = false,
         modifier = modifier.then(if (fontSizeOverride != null) Modifier.wrapContentWidth(unbounded = true) else Modifier)

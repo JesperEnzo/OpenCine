@@ -304,9 +304,10 @@ private class CaptureReadoutActions(
     layout: MonitorFieldLayout, modifier: Modifier = Modifier,
     onCaptureFrame: (MonitorRect) -> Unit = {},
     excluded: Set<K> = emptySet(),
+    clean: Boolean = false,
 ): Unit {
     CaptureValues(inputs, inputs.readouts.filter { it.id !in excluded }, control, state, source, enabled,
-        commandEnabled, currentSource, layout, modifier, onCaptureFrame, corner = false)
+        commandEnabled, currentSource, layout, modifier, onCaptureFrame, corner = false, clean = clean)
     DisposableEffect(state, source) { onDispose { state.retire() } }
 }
 
@@ -330,6 +331,7 @@ private class CaptureReadoutActions(
     control: MonitorControlModel, state: MonitorOperatorCaptureState<K, N>, source: MonitorCaptureSourceIdentity,
     enabled: Boolean, commandEnabled: Boolean, currentSource: () -> Boolean,
     layout: MonitorFieldLayout, modifier: Modifier, onCaptureFrame: (MonitorRect) -> Unit, corner: Boolean,
+    clean: Boolean = false,
 ): Unit {
     val owner = state.gestureOwner
     key(owner) {
@@ -377,6 +379,7 @@ private class CaptureReadoutActions(
                     if (!active && owner.active == null) state.clearPreview()
                 }
             }, quickBottomClearanceDp = if (layout.portrait) layout.viewport.height - layout.system.y + 12f else 0f,
+            centerReserveDp = if (clean) MonitorLayoutPolicy.CLEAN_RECORD_DP else 0f,
             gestureOwner = owner,
             columns = inputs.columns, corner = corner, onHold = { id -> actions[id]?.hold }, onOpen = { id ->
                 actions[id]?.open?.invoke()

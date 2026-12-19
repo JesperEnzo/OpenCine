@@ -63,7 +63,8 @@ public fun MonitorOperatorCaptureStrip(source: MonitorOperatorCaptureSource, sta
     active: LiveSheet?, enabled: Boolean, portrait: Boolean,
     modifier: Modifier = Modifier, metering: MonitorOperatorMeteringTile? = null,
     onOpen: (LiveSheet) -> Unit, onTileFrame: (LiveSheet, MonitorRect) -> Unit = { _, _ -> },
-    onQuickActiveChange: (Boolean) -> Unit = {}, quickBottomClearanceDp: Float = 0f): Unit {
+    onQuickActiveChange: (Boolean) -> Unit = {}, quickBottomClearanceDp: Float = 0f,
+    clean: Boolean = false): Unit {
     val controlState by source.control.state.collectAsState()
     val native = source.host.captureSessionState(status)
     val controls = native.controlCapabilities
@@ -100,6 +101,7 @@ public fun MonitorOperatorCaptureStrip(source: MonitorOperatorCaptureSource, sta
             locked = false, onDismiss = {}, maxHeightDp = maximum, preview = preview, portrait = portrait,
             shutterAngleSettling = source.shutterAngleSettling) },
         onQuickActiveChange = onQuickActiveChange, quickBottomClearanceDp = quickBottomClearanceDp,
+        centerReserveDp = if (clean) com.opencapture.monitorui.MonitorLayoutPolicy.CLEAN_RECORD_DP else 0f,
         onOpen = { if (it == METER) metering?.perform() else onOpen(LiveSheet.valueOf(it)) })
 }
 
