@@ -172,7 +172,7 @@ fun MonitorCameraValues(values: List<MonitorValue>, enabled: Boolean, portrait: 
                             }
                         }
                         if (centerReserveDp > 0f) Box(Modifier.width(centerReserveDp.dp))
-                        Box(Modifier.weight(1f).padding(end = LiveChromeMetrics.ZOOM_CHIP_DP + 8f),
+                        Box(Modifier.weight(1f).padding(end = (LiveChromeMetrics.ZOOM_CHIP_DP + 8f).dp),
                             contentAlignment = Alignment.CenterEnd) {
                             Row(horizontalArrangement = Arrangement.spacedBy(gap.dp)) {
                                 row.drop(half).forEachIndexed { column, item ->
