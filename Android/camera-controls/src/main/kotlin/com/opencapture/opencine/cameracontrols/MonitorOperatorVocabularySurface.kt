@@ -145,7 +145,7 @@ public fun <Host> cameraStatusLiveSource(chrome: MonitorOperatorLiveChromeSource
             openMode = { state.sheet = LiveSheet.MODE }, confirmingChanged = { state.recordConfirming = it }),
         exposure = { readExposure().takeIf { exposureAvailable }?.let { EvComp.fromRaw(it)?.thirds?.div(3.0) } },
         level = level, levelViewFlip = levelViewFlip,
-        audio = if (controls.liveAudioLevels.isShown && CaptureShutterPolicy.showsAudioControls(status.shootingMode)) audioOverlayChannels(status) else null,
+        audio = if (CaptureShutterPolicy.showsAudioControls(status.shootingMode)) audioOverlayChannels(status) else null,
         readOnly = false, borrowed = shell.monitor?.isBorrowed == true, returnToStage = chrome.returnToStage,
         coverOpen = shell.cover != null, note = note, clearNote = clearNote, vpnActive = vpnActive,
         settings = { chrome.shell.open(ShellModel.Cover.SETTINGS) }, media = { chrome.shell.open(ShellModel.Cover.MEDIA) })

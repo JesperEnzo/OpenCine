@@ -157,6 +157,9 @@ fun MonitorCameraValues(values: List<MonitorValue>, enabled: Boolean, portrait: 
                     // of the centre reserve; everything else sits left. Non-clean keeps the mid split.
                     val half = if (clean) (row.size - 2).coerceAtLeast(1) else row.size / 2
                     row.forEachIndexed { column, item ->
+                        // Clean split: the left row renders only the leading half; the trailing half is
+                        // appended after the centre reserve below. Non-clean keeps the original whole-row pass.
+                        if (clean && column >= half) return@forEachIndexed
                         val tileWidth = rowWidths[rowIndex * columnCount + column]
                         MonitorCameraValueTile(item,
                             Modifier.then(if (grid) Modifier.weight(1f) else Modifier.width(tileWidth.dp))
