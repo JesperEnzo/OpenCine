@@ -74,6 +74,9 @@ data class MonitorValue(val id: String, val label: String, val value: String,
 /** Opacity of a camera-owned value; twin of Swift `MonitorOperatorLiveReadoutStyle.dimmedOpacity`. */
 const val MONITOR_DIMMED_VALUE_ALPHA: Float = 0.55f
 
+/** Readout sheet id for the channel/audio tile; dropped from the compact clean strip. */
+private const val STRIP_AUDIO_ID = "AUDIO"
+
 /** Camera values are ready-to-display data; adapters retain interpretation and writes. */
 @Composable
 fun MonitorCameraValues(values: List<MonitorValue>, enabled: Boolean, portrait: Boolean,
@@ -115,7 +118,10 @@ fun MonitorCameraValues(values: List<MonitorValue>, enabled: Boolean, portrait: 
         .copy(lineHeight = valueSize.sp)
     val labelStyle = MonitorTypography.text(labelSize, FontWeight.SemiBold)
         .copy(lineHeight = (labelSize + 1f).sp, letterSpacing = MonitorLayoutPolicy.READOUT_LABEL_TRACKING.sp)
-    val measured = values.map { item ->
+    // Clean single-line strip has no room for the channel readout alongside the five exposure
+    // values, so the audio tile is dropped there; the two-line non-clean strip keeps it.
+    val displayValues = if (clean) values.filter { it.id != STRIP_AUDIO_ID } else values
+    val measured = displayValues.map { item ->
         val reserve = item.reserve?.takeIf { it.isNotBlank() }
         // Reserve the widest possible value up front in both layouts, so the grey caption's
         // fixed slot never shifts sideways when the reported value changes length.
@@ -148,16 +154,16 @@ fun MonitorCameraValues(values: List<MonitorValue>, enabled: Boolean, portrait: 
             return@BoxWithConstraints
         }
         val rowWidth = maxWidth
-        val columnCount = columns?.coerceIn(1, values.size.coerceAtLeast(1))
-            ?: MonitorLayoutPolicy.valueColumns(values.size, portrait, tablet)
+        val columnCount = columns?.coerceIn(1, displayValues.size.coerceAtLeast(1))
+            ?: MonitorLayoutPolicy.valueColumns(displayValues.size, portrait, tablet)
         val grid = portrait && !tablet
         val rowWidths = if (clean) singleWidth else intrinsic
         val gap = if (grid) 14f else {
-            val g = (maxWidth.value - centerReserveDp - rowWidths.sum()) / (values.size - 1).coerceAtLeast(1)
-            if (clean) g.coerceIn(6f, 16f) else g.coerceIn(16f, 34f)
+            val g = (maxWidth.value - centerReserveDp - rowWidths.sum()) / (displayValues.size - 1).coerceAtLeast(1)
+            if (clean) g.coerceIn(4f, 10f) else g.coerceIn(16f, 34f)
         }
         Column(verticalArrangement = Arrangement.spacedBy(if (grid) 10.dp else 8.dp)) {
-            values.chunked(columnCount).forEachIndexed { rowIndex, row ->
+            displayValues.chunked(columnCount).forEachIndexed { rowIndex, row ->
                 if (clean) {
                     // Clean single-line strip: the record button is retired, so all readouts run
                     // left-to-right from the leading edge; the zoom chip keeps its trailing slot.
