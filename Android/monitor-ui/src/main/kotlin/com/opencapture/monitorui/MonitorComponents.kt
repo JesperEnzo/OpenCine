@@ -117,7 +117,9 @@ fun MonitorCameraValues(values: List<MonitorValue>, enabled: Boolean, portrait: 
         .copy(lineHeight = (labelSize + 1f).sp, letterSpacing = MonitorLayoutPolicy.READOUT_LABEL_TRACKING.sp)
     val measured = values.map { item ->
         val reserve = item.reserve?.takeIf { it.isNotBlank() }
-        val reserveText = if (clean) item.value else (reserve ?: item.value)
+        // Reserve the widest possible value up front in both layouts, so the grey caption's
+        // fixed slot never shifts sideways when the reported value changes length.
+        val reserveText = reserve ?: item.value
         val valueWidth = with(density) { measurer.measure(reserveText, valueStyle, maxLines = 1).size.width.toDp().value }
         val labelWidth = with(density) { measurer.measure(item.label, labelStyle, maxLines = 1).size.width.toDp().value }
         val icons = (if (item.valueIcon != null) 20f else 0f) + (if (item.badgeIcon != null) 14f else 0f)

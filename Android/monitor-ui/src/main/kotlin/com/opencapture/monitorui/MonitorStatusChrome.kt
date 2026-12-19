@@ -18,9 +18,15 @@ import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.AlignmentLine
 import androidx.compose.ui.platform.LocalViewConfiguration
@@ -34,7 +40,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import java.util.Calendar
 import java.util.Locale
+import kotlinx.coroutines.delay
 
 /** Reported status only. Absence remains unknown; presentation never invents a clock or timer. */
 data class MonitorStatusPresentation(
@@ -101,7 +109,7 @@ fun MonitorStatusChrome(layout: MonitorFieldLayout, status: MonitorStatusPresent
                 maxOf(layout.status.height, LocalViewConfiguration.current.minimumTouchTargetSize.height.value), layout.status.y,
                 minimumOccupiedTop,
                 recording = { if (showsRecording) MonitorRecordingReadout(status, recordingModifier) },
-                clock = { if (showsTimecode) MonitorClock(status.timecode, layout.tablet, clockModifier, small = layout.clean, placeholder = status.timecodePlaceholder) },
+                clock = { if (showsTimecode) MonitorClock(status.timecode, layout.tablet, clockModifier, small = layout.clean, placeholder = status.timecodePlaceholder, localWallClock = true) },
                 format = { Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(
                     (LocalMonitorPortraitPrimaryFit.current?.spacing ?: 8f).dp)) { format(); color() } })
         } else {
@@ -122,7 +130,7 @@ fun MonitorStatusChrome(layout: MonitorFieldLayout, status: MonitorStatusPresent
                     if (showsRecording || showsTimecode) Row(Modifier.monitorReadoutShadow(),
                         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         if (showsRecording) MonitorRecordingReadout(status, recordingModifier)
-                        if (showsTimecode) MonitorClock(status.timecode, layout.tablet, clockModifier, small = layout.clean, placeholder = status.timecodePlaceholder)
+                        if (showsTimecode) MonitorClock(status.timecode, layout.tablet, clockModifier, small = layout.clean, placeholder = status.timecodePlaceholder, localWallClock = true)
                     }
                     // Measured before the leading readouts, so its tiles keep their natural widths.
                     corner?.invoke()
@@ -213,9 +221,20 @@ fun MonitorClock(
     timecode: String?, tablet: Boolean = false, modifier: Modifier = Modifier, compact: Boolean = false,
     small: Boolean = false,
     placeholder: String = MonitorTimecodeFormat.placeholder(frames = false),
+    localWallClock: Boolean = false,
 ) {
     val fontSizeOverride = LocalMonitorPortraitPrimaryFit.current?.clockSize
-    val displayed = timecode ?: placeholder
+    // When requested, show the operator's own local device clock (ticked every second) instead
+    // of the camera-reported timecode, which may not be synced to the remote.
+    var wallTick by remember { mutableStateOf(Calendar.getInstance()) }
+    LaunchedEffect(localWallClock) {
+        if (localWallClock) {
+            while (true) { delay(1_000L); wallTick = Calendar.getInstance() }
+        }
+    }
+    val localNow = if (localWallClock) String.format(Locale.ROOT, "%02d:%02d:%02d",
+        wallTick.get(Calendar.HOUR_OF_DAY), wallTick.get(Calendar.MINUTE), wallTick.get(Calendar.SECOND)) else null
+    val displayed = localNow ?: (timecode ?: placeholder)
     val (base, accent) = MonitorTimecodeFormat.accentComponents(displayed)
     Text(buildAnnotatedString {
         withStyle(SpanStyle(color = MonitorPalette.text)) { append(base) }
@@ -224,7 +243,7 @@ fun MonitorClock(
         .let { if (fontSizeOverride != null) it.copy(letterSpacing = (LocalMonitorPortraitPrimaryFit.current?.tracking ?: 0f).sp) else it },
         maxLines = 1, softWrap = false,
         modifier = modifier.then(if (fontSizeOverride != null) Modifier.wrapContentWidth(unbounded = true) else Modifier)
-            .clearAndSetSemantics { contentDescription = timecode?.let { "Timecode $it" } ?: "Timecode not available" })
+            .clearAndSetSemantics { contentDescription = localNow ?: timecode?.let { "Timecode $it" } ?: "Timecode not available" })
 }
 
 /** Camera telemetry supplies elapsed time. Unknown recording never displays Standby. */
@@ -250,6 +269,6 @@ fun MonitorRecordingReadout(status: MonitorStatusPresentation, modifier: Modifie
 }
 
 @Composable
-fun MonitorRecordingBorder(recording: Boolean?, modifier: Modifier = Modifier, cornerRadius: Float = 32f) {
-    if (recording == true) Box(modifier.fillMaxSize().border(4.dp, MonitorPalette.recording, RoundedCornerShape(cornerRadius.dp)))
+fun MonitorRecordingBorder(recording: Boolean?, modifier: Modifier = Modifier) {
+    if (recording == true) Box(modifier.fillMaxSize().border(2.dp, MonitorPalette.recording, RectangleShape))
 }

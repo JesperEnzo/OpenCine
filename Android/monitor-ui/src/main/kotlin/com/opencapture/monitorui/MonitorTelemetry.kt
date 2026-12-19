@@ -110,7 +110,7 @@ public fun MonitorTelemetry(signalBars: Int?, fps: String?, power: List<MonitorT
     if (horizontal && showsPower && !showsLink && LocalMonitorAdaptiveTelemetryPadding.current) {
         Layout(content = gauges, modifier = modifier) { children, constraints ->
             val pills = children.map { it.measure(Constraints()) }
-            val gap = 6.dp.roundToPx()
+            val gap = 3.dp.roundToPx()
             val positions = mutableListOf<Pair<Int, Int>>()
             var x = 0; var y = 0; var lineHeight = 0; var width = 0
             pills.forEach { pill ->
@@ -124,7 +124,7 @@ public fun MonitorTelemetry(signalBars: Int?, fps: String?, power: List<MonitorT
             }
         }
     }
-    else if (horizontal) Row(modifier, horizontalArrangement = Arrangement.spacedBy(6.dp)) { gauges() }
+    else if (horizontal) Row(modifier, horizontalArrangement = Arrangement.spacedBy(3.dp)) { gauges() }
     else Column(modifier, verticalArrangement = Arrangement.spacedBy(metrics.stackSpacing.dp)) { gauges() }
 }
 
