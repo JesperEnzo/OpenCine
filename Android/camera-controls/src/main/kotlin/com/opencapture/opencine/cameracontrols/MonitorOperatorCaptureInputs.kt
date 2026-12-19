@@ -70,7 +70,7 @@ public data class MonitorOperatorLegacyCaptureIdentity(public val sheet: LiveShe
             icon = if (CaptureLists.wbIsAuto(status) && native.awbLockKelvin == null) MonitorIcon.APERTURE else null,
             reserve = widestChoice(LiveSheet.WB) ?: "5600K")
         if (controls.focus.isOffered) append(LiveSheet.FOCUS, "FOCUS", source.readout(LiveSheet.FOCUS, status, status.focusLabel),
-            reserve = "AF-C")
+            reserve = widestChoice(LiveSheet.FOCUS) ?: "Priority")
         if (controls.iris.isOffered) append(LiveSheet.APERTURE, "APERTURE", source.readout(LiveSheet.APERTURE, status, ApertureStrategy.tileValue(status)),
             reserve = "F1.8")
         if (controls.audio.isOffered && CaptureShutterPolicy.showsAudioControls(status.shootingMode)) append(LiveSheet.AUDIO, "AUDIO", status.audioLabel,
