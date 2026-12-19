@@ -39,31 +39,42 @@ public data class MonitorOperatorLegacyCaptureIdentity(public val sheet: LiveShe
         status.expoMode == CameraCommands.EXPO_AUTO
     val expoMode = if (auto) CameraCommands.EXPO_AUTO else status.expoMode
     val shutter = captureShutterReadout(status, preferences.shutterUsesAngle, preferences.shutterAngleDegrees)
+    // Widest detent label a slot can show, so the clean strip reserves a fixed value width and a
+    // shorter reported number never collapses the tile and pushes later readouts sideways.
+    fun widestChoice(sheet: LiveSheet): String? =
+        source.commonField(sheet, status)?.choices?.maxByOrNull { it.label.length }?.label
     val readouts = buildList<MonitorOperatorLiveReadout<String, S>> {
         fun append(sheet: LiveSheet, title: String, value: String, annotation: String? = null,
-            icon: MonitorIcon? = null, badge: MonitorIcon? = null) {
+            icon: MonitorIcon? = null, badge: MonitorIcon? = null, reserve: String? = null) {
             // The exposure program sets the scene up (with metering, below); a landscape photo row
             // moves setup values into the status corner (Swift `CaptureSheet.captureGroup`).
             add(MonitorOperatorLiveReadout(sheet.name, title, value, section, icon = icon,
                 badgeIcon = badge, annotation = annotation, quickEnabled = quickEnabled,
                 group = if (sheet == LiveSheet.EXPO) MonitorCaptureReadoutGroup.SETUP
-                    else MonitorCaptureReadoutGroup.RIDDEN))
+                    else MonitorCaptureReadoutGroup.RIDDEN, reserve = reserve))
         }
-        append(LiveSheet.ISO, "ISO", source.readout(LiveSheet.ISO, status, CaptureLists.isoChipValue(status)))
+        append(LiveSheet.ISO, "ISO", source.readout(LiveSheet.ISO, status, CaptureLists.isoChipValue(status)),
+            reserve = widestChoice(LiveSheet.ISO) ?: "6400")
         append(LiveSheet.SHUTTER, if (auto) MonitorExposureReadout.autoEvCaption(status.shutterDenom) else "SHUTTER",
             source.readout(LiveSheet.SHUTTER, status, if (auto) EvComp.fromRaw(status.evComp)?.label ?: "--" else shutter),
             if (auto && preferences.facePriorityExposure) CaptureLists.FACE_PRIORITY_TITLE else null,
-            badge = if (auto && preferences.facePriorityExposure) MonitorIcon.SCAN else null)
+            badge = if (auto && preferences.facePriorityExposure) MonitorIcon.SCAN else null,
+            reserve = widestChoice(LiveSheet.SHUTTER) ?: "1/4000")
         append(LiveSheet.EXPO, "EXPOSURE", if (native.aeLocked) CaptureLists.AE_LOCK
-            else controlState.snapshot?.exposureProgram?.value?.let(com.opencapture.opencine.appkit.MonitorCapturePresentation::exposureProgram) ?: "--")
+            else controlState.snapshot?.exposureProgram?.value?.let(com.opencapture.opencine.appkit.MonitorCapturePresentation::exposureProgram) ?: "--",
+            reserve = CaptureLists.AE_LOCK)
         metering?.let { tile -> add(MonitorOperatorLiveReadout("METER", "METER", tile.label,
             section, action = { if (quickEnabled && lifetime.active) tile.perform() }, quickEnabled = false,
             actionIsCommand = true, group = MonitorCaptureReadoutGroup.SETUP)) }
         append(LiveSheet.WB, "WB", source.readout(LiveSheet.WB, status, CaptureLists.wbChipValue(status, native.awbLockKelvin != null)),
-            icon = if (CaptureLists.wbIsAuto(status) && native.awbLockKelvin == null) MonitorIcon.APERTURE else null)
-        if (controls.focus.isOffered) append(LiveSheet.FOCUS, "FOCUS", source.readout(LiveSheet.FOCUS, status, status.focusLabel))
-        if (controls.iris.isOffered) append(LiveSheet.APERTURE, "APERTURE", source.readout(LiveSheet.APERTURE, status, ApertureStrategy.tileValue(status)))
-        if (controls.audio.isOffered && CaptureShutterPolicy.showsAudioControls(status.shootingMode)) append(LiveSheet.AUDIO, "AUDIO", status.audioLabel)
+            icon = if (CaptureLists.wbIsAuto(status) && native.awbLockKelvin == null) MonitorIcon.APERTURE else null,
+            reserve = widestChoice(LiveSheet.WB) ?: "5600K")
+        if (controls.focus.isOffered) append(LiveSheet.FOCUS, "FOCUS", source.readout(LiveSheet.FOCUS, status, status.focusLabel),
+            reserve = "AF-C")
+        if (controls.iris.isOffered) append(LiveSheet.APERTURE, "APERTURE", source.readout(LiveSheet.APERTURE, status, ApertureStrategy.tileValue(status)),
+            reserve = "F1.8")
+        if (controls.audio.isOffered && CaptureShutterPolicy.showsAudioControls(status.shootingMode)) append(LiveSheet.AUDIO, "AUDIO", status.audioLabel,
+            reserve = "—")
     }
     val panel = active?.let { sheet ->
         MonitorOperatorCameraPanel(sheet.name, sheet.isTopAnchored, chrome = MonitorOperatorCameraPanelChrome.CONTENT,

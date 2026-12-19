@@ -73,6 +73,11 @@ public class MonitorOperatorLiveReadout<K, S>(
      * the status row's trailing corner ([MonitorStatusCorner]). Swift `MonitorOperatorLiveReadout.group`.
      */
     public val group: MonitorCaptureReadoutGroup = MonitorCaptureReadoutGroup.RIDDEN,
+    /**
+     * Widest value this slot can show; the clean strip reserves this width so a shorter reported
+     * value never collapses the tile. Null falls back to the current [value].
+     */
+    public val reserve: String? = null,
 )
 
 public enum class MonitorOperatorCameraPanelChrome { DESCRIPTOR, CONTENT, SHARED_SHEET }
@@ -362,7 +367,7 @@ private class CaptureReadoutActions(
         MonitorCameraValues(readouts.map { MonitorValue(it.id.toString(), it.title, it.value ?: "--",
             selected = inputs.panel?.key == it.id || state.preview?.key == it.id,
             annotation = it.annotation, valueIcon = it.icon, badgeIcon = it.badgeIcon,
-            enabled = actions[it.id.toString()]?.inert != true, dimmed = it.dimmed) },
+            enabled = actions[it.id.toString()]?.inert != true, dimmed = it.dimmed, reserve = it.reserve) },
             admitted, layout.portrait, stripModifier.onGloballyPositioned { coordinates ->
                 if (currentSource()) {
                     val r = coordinates.boundsInRoot()

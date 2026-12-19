@@ -403,7 +403,7 @@ object MonitorLayoutPolicy {
      * Width (dp) reserved at the centre of the clean bottom strip for the record button,
      * adding a gap on each side so the ring never overlaps a readout tile.
      */
-    const val CLEAN_RECORD_RESERVE_DP = CLEAN_RECORD_DP + 24f
+    const val CLEAN_RECORD_RESERVE_DP = CLEAN_RECORD_DP + 40f
 
     /** FieldMonitorLayout landscape stick: leading of the record well, on the values floor. */
     fun landscapeStick(
@@ -742,7 +742,14 @@ object MonitorLayoutPolicy {
     }
 
     fun readoutValueSize(tablet: Boolean): Float = if (tablet) 18f else 16f
+    /**
+     * Clean (DISP 2) bottom-strip value size. The strip is drawn inside the scaled capture slot,
+     * so this sits a touch above the non-clean readout size to land on the header's visual weight.
+     */
+    fun readoutCleanValueSize(tablet: Boolean): Float = if (tablet) 20f else 18f
     const val READOUT_LABEL_SIZE = 9f
+    /** Clean strip caption size, raised a notch above the non-clean tile caption. */
+    const val READOUT_CLEAN_LABEL_SIZE = 11f
     const val READOUT_LABEL_TRACKING = 1.26f
 
     const val COMPACT_CAPTURE_HEIGHT = 128f

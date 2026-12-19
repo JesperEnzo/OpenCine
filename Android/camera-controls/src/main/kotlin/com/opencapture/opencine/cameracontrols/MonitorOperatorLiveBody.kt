@@ -631,8 +631,9 @@ internal fun <K, S, M, N> MonitorOperatorLiveComposition(
                 CompositionLocalProvider(LocalScopeObstacles provides scopeObstacles) {
                     AssistOverlayLayer(assist, bundle, assistHost, locked = !interactive,
                         feedFrame = scopeFeed, framingFrame = framingFrame, placementFrame = scopePlacement ?: viewport,
-                        audioPlacementFrame = (scopePlacement ?: viewport).copy(x = safeLeading,
-                            width = max(0f, (scopePlacement ?: viewport).maxX - safeLeading)),
+                        audioPlacementFrame = if (clean) layout.values else
+                            (scopePlacement ?: viewport).copy(x = safeLeading,
+                                width = max(0f, (scopePlacement ?: viewport).maxX - safeLeading)),
                         audioChannels = audioChannels, transfer = scopeTransfer ?: bundle.transfer,
                         onOpenOptions = { tool, frame -> if (interactive) { assist.longPressAnchor = frame; reviewing = false; assist.configureTool = tool } },
                         referenceValues = signalOptions.reference, panelPlacement = assists?.panelPlacement,
@@ -644,7 +645,7 @@ internal fun <K, S, M, N> MonitorOperatorLiveComposition(
                         focusLayer = { cameraViews.focusMarks?.invoke() })
                     if (audio != null && MonitorAssistTool.AUDIO in renderedTools) {
                         val canvas = layout.viewport
-                        val clamp = scopePlacement ?: viewport
+                        val clamp = if (clean) layout.values else (scopePlacement ?: viewport)
                         with(density) {
                             AssistAudioOverlay(assist, audio.levels,
                                 MonitorScopeRect(canvas.x.dp.toPx(), canvas.y.dp.toPx(), canvas.width.dp.toPx(), canvas.height.dp.toPx()),

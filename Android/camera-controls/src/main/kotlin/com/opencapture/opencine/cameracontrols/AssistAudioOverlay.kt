@@ -108,16 +108,22 @@ private fun AssistAudioPanel(state: MonitorAssistState, base: MonitorScopeSize,
     val density = LocalDensity.current.density
     val portrait = portraitOverride ?: (canvas.height > canvas.width)
     val sizePx = MonitorScopeSize(base.width * density, base.height * density)
-    val stored = if (panelPlacement == null) state.audioCenterFor(portrait)
+    // Clean: the meter is pinned to the bottom strip beside the AUDIO readout; ignore any stored
+    // free-float position so it cannot drift back onto the feed.
+    val stored = if (state.clean) null else if (panelPlacement == null) state.audioCenterFor(portrait)
         else panelPlacement.read(MonitorAssistTool.AUDIO, portrait)
     val trailingGap = if (portrait) panelPlacement?.portraitAudioTrailingGapDp
         else panelPlacement?.landscapeAudioTrailingGapDp
     val picture = feed ?: canvas
     val bottomGap = panelPlacement?.audioBottomGapDp
-    val defaultCenter = if (trailingGap == null) AudioAssist.defaultCenter(canvas, placement, sizePx)
-        else MonitorScopePoint(picture.maxX - trailingGap * density - sizePx.width / 2,
-            if (bottomGap == null) placement.midY else
-                minOf(picture.maxY, placement.maxY) - bottomGap * density - sizePx.height / 2)
+    val defaultCenter = if (trailingGap == null) {
+        if (portrait) AudioAssist.defaultCenter(canvas, placement, sizePx)
+        // Landscape clean: ride the strip's centre line; otherwise the feed's centre line.
+        else MonitorScopePoint(placement.maxX - sizePx.width / 2f - 8f,
+            if (state.clean) placement.midY else canvas.midY)
+    } else MonitorScopePoint(picture.maxX - trailingGap * density - sizePx.width / 2,
+        if (bottomGap == null) placement.midY else
+            minOf(picture.maxY, placement.maxY) - bottomGap * density - sizePx.height / 2)
     MovableAssistPanel(MonitorAssistTool.AUDIO, base, 1.0, stored,
         canvas, placement, defaultCenter,
         enabled = !locked, onStore = {

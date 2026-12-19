@@ -63,7 +63,13 @@ data class MonitorValue(val id: String, val label: String, val value: String,
     val selected: Boolean = false, val annotation: String? = null,
     val valueIcon: MonitorIcon? = null, val badgeIcon: MonitorIcon? = null, val enabled: Boolean = true,
     /** The camera owns or locks this value: drawn muted (iOS `MonitorOperatorLiveReadoutStyle`). */
-    val dimmed: Boolean = false)
+    val dimmed: Boolean = false,
+    /**
+     * Widest value this slot can show. In the clean single-line strip the slot reserves this
+     * width up front, so a shorter reported value never collapses the tile and pushes later
+     * readouts sideways. Falls back to the current [value] when null.
+     */
+    val reserve: String? = null)
 
 /** Opacity of a camera-owned value; twin of Swift `MonitorOperatorLiveReadoutStyle.dimmedOpacity`. */
 const val MONITOR_DIMMED_VALUE_ALPHA: Float = 0.55f
@@ -101,13 +107,18 @@ fun MonitorCameraValues(values: List<MonitorValue>, enabled: Boolean, portrait: 
     val configuration = LocalConfiguration.current
     val tablet = minOf(configuration.screenWidthDp, configuration.screenHeightDp) >= 600
     val measurer = rememberTextMeasurer()
-    val valueSize = MonitorLayoutPolicy.readoutValueSize(tablet)
+    val valueSize = if (clean) MonitorLayoutPolicy.readoutCleanValueSize(tablet)
+        else MonitorLayoutPolicy.readoutValueSize(tablet)
+    val labelSize = if (clean) MonitorLayoutPolicy.READOUT_CLEAN_LABEL_SIZE
+        else MonitorLayoutPolicy.READOUT_LABEL_SIZE
     val valueStyle = MonitorTypography.readout(valueSize, FontWeight.Medium)
         .copy(lineHeight = valueSize.sp)
-    val labelStyle = MonitorTypography.text(MonitorLayoutPolicy.READOUT_LABEL_SIZE, FontWeight.SemiBold)
-        .copy(lineHeight = 10.sp, letterSpacing = MonitorLayoutPolicy.READOUT_LABEL_TRACKING.sp)
+    val labelStyle = MonitorTypography.text(labelSize, FontWeight.SemiBold)
+        .copy(lineHeight = (labelSize + 1f).sp, letterSpacing = MonitorLayoutPolicy.READOUT_LABEL_TRACKING.sp)
     val measured = values.map { item ->
-        val valueWidth = with(density) { measurer.measure(item.value, valueStyle, maxLines = 1).size.width.toDp().value }
+        val reserve = item.reserve?.takeIf { it.isNotBlank() }
+        val reserveText = reserve ?: item.value
+        val valueWidth = with(density) { measurer.measure(reserveText, valueStyle, maxLines = 1).size.width.toDp().value }
         val labelWidth = with(density) { measurer.measure(item.label, labelStyle, maxLines = 1).size.width.toDp().value }
         val icons = (if (item.valueIcon != null) 20f else 0f) + (if (item.badgeIcon != null) 14f else 0f)
         Triple(valueWidth + icons, labelWidth, icons)
