@@ -153,7 +153,9 @@ fun MonitorCameraValues(values: List<MonitorValue>, enabled: Boolean, portrait: 
             values.chunked(columnCount).forEachIndexed { rowIndex, row ->
                 Row(Modifier.then(if (grid) Modifier.fillMaxWidth() else Modifier.horizontalScroll(rememberScrollState()).widthIn(min = rowWidth)),
                     horizontalArrangement = Arrangement.spacedBy(gap.dp, Alignment.CenterHorizontally), verticalAlignment = Alignment.Bottom) {
-                    val half = row.size / 2
+                    // Clean single-line strip: the last two readouts (FOCUS, AUDIO) ride the right
+                    // of the centre reserve; everything else sits left. Non-clean keeps the mid split.
+                    val half = if (clean) (row.size - 2).coerceAtLeast(1) else row.size / 2
                     row.forEachIndexed { column, item ->
                         val tileWidth = rowWidths[rowIndex * columnCount + column]
                         MonitorCameraValueTile(item,
@@ -165,7 +167,7 @@ fun MonitorCameraValues(values: List<MonitorValue>, enabled: Boolean, portrait: 
                     }
                     if (centerReserveDp > 0f) Box(Modifier.width(centerReserveDp.dp))
                     row.drop(half).forEachIndexed { column, item ->
-                        val tileWidth = rowWidths[rowIndex * columnCount + column]
+                        val tileWidth = rowWidths[rowIndex * columnCount + half + column]
                         MonitorCameraValueTile(item,
                             Modifier.then(if (grid) Modifier.weight(1f) else Modifier.width(tileWidth.dp))
                                 .heightIn(min = if (grid) 32.dp else 34.dp),

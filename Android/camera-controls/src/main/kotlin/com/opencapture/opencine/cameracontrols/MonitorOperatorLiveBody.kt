@@ -631,7 +631,9 @@ internal fun <K, S, M, N> MonitorOperatorLiveComposition(
                 CompositionLocalProvider(LocalScopeObstacles provides scopeObstacles) {
                     AssistOverlayLayer(assist, bundle, assistHost, locked = !interactive,
                         feedFrame = scopeFeed, framingFrame = framingFrame, placementFrame = scopePlacement ?: viewport,
-                        audioPlacementFrame = if (clean) layout.values else
+                        audioPlacementFrame = if (clean) layout.values.copy(
+                                width = max(0f, layout.zoom.x - 8f - layout.values.x)
+                            ) else
                             (scopePlacement ?: viewport).copy(x = safeLeading,
                                 width = max(0f, (scopePlacement ?: viewport).maxX - safeLeading)),
                         audioChannels = audioChannels, transfer = scopeTransfer ?: bundle.transfer,

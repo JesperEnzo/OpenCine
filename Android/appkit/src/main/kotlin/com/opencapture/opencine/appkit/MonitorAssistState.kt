@@ -348,6 +348,8 @@ public class MonitorAssistState(
 
     /** Pins filter DISP 2; they never flip [isOn]. */
     public fun isVisible(tool: MonitorAssistTool): Boolean {
+        // Clean strip keeps the L/R audio meter pinned beside AUDIO regardless of the live toggle.
+        if (tool == MonitorAssistTool.AUDIO && clean) return true
         if (!isOn(tool)) return false
         if (tool == MonitorAssistTool.EV && clean) return false
         return if (clean) pinned.contains(tool) else true

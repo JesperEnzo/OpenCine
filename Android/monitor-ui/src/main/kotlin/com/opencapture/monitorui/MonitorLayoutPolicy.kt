@@ -397,7 +397,7 @@ object MonitorLayoutPolicy {
     fun recordSize(tablet: Boolean): Float = if (tablet) 84f else 70f
 
     /** Diameter (dp) of the centred record button in clean mode. */
-    const val CLEAN_RECORD_DP = 30f
+    const val CLEAN_RECORD_DP = 26f
 
     /**
      * Width (dp) reserved at the centre of the clean bottom strip for the record button,
@@ -565,7 +565,7 @@ object MonitorLayoutPolicy {
         val cleanSide = if (clean) 12f else side
         // Park the single-line strip centred vertically inside the 24dp bottom letterbox,
         // nudged down so the readouts sit on the bar's mid-line rather than its top edge.
-        val cleanValues = if (clean) MonitorRect(cleanSide, h - 15f, max(0f, w - cleanSide * 2f), cleanBarH) else baseValues
+        val cleanValues = if (clean) MonitorRect(cleanSide, h - 22f, max(0f, w - cleanSide * 2f), cleanBarH) else baseValues
         val valuesMidY = cleanValues.midY
         val floor = valuesY - 8f
         val assistHeight = button * 2f + 8f + ASSIST_SPACING
@@ -583,7 +583,7 @@ object MonitorLayoutPolicy {
         } else record
         val cleanZoom = if (clean) {
             val zw = LiveChromeMetrics.ZOOM_CHIP_DP
-            val zh = 36f
+            val zh = 28f
             MonitorRect(w - 12f - zw, valuesMidY - zh / 2f, zw, zh)
         } else zoom
         val gimbal = landscapeGimbal(stick, cleanZoom)
@@ -743,13 +743,13 @@ object MonitorLayoutPolicy {
 
     fun readoutValueSize(tablet: Boolean): Float = if (tablet) 18f else 16f
     /**
-     * Clean (DISP 2) bottom-strip value size. The strip is drawn inside the scaled capture slot,
-     * so this sits a touch above the non-clean readout size to land on the header's visual weight.
+     * Clean (DISP 2) bottom-strip value size, matched to the header readout weight so the slim
+     * single-line strip never crowds the trailing readouts.
      */
-    fun readoutCleanValueSize(tablet: Boolean): Float = if (tablet) 20f else 18f
+    fun readoutCleanValueSize(tablet: Boolean): Float = if (tablet) 18f else 16f
     const val READOUT_LABEL_SIZE = 9f
-    /** Clean strip caption size, raised a notch above the non-clean tile caption. */
-    const val READOUT_CLEAN_LABEL_SIZE = 11f
+    /** Clean strip caption size, a notch above the non-clean tile caption. */
+    const val READOUT_CLEAN_LABEL_SIZE = 10f
     const val READOUT_LABEL_TRACKING = 1.26f
 
     const val COMPACT_CAPTURE_HEIGHT = 128f
