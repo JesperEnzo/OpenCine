@@ -746,10 +746,10 @@ object MonitorLayoutPolicy {
      * Clean (DISP 2) bottom-strip value size, matched to the header readout weight so the slim
      * single-line strip never crowds the trailing readouts.
      */
-    fun readoutCleanValueSize(tablet: Boolean): Float = if (tablet) 18f else 16f
+    fun readoutCleanValueSize(tablet: Boolean): Float = if (tablet) 16f else 15f
     const val READOUT_LABEL_SIZE = 9f
     /** Clean strip caption size, a notch above the non-clean tile caption. */
-    const val READOUT_CLEAN_LABEL_SIZE = 10f
+    const val READOUT_CLEAN_LABEL_SIZE = 9f
     const val READOUT_LABEL_TRACKING = 1.26f
 
     const val COMPACT_CAPTURE_HEIGHT = 128f
