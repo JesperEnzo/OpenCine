@@ -117,7 +117,7 @@ fun MonitorCameraValues(values: List<MonitorValue>, enabled: Boolean, portrait: 
         .copy(lineHeight = (labelSize + 1f).sp, letterSpacing = MonitorLayoutPolicy.READOUT_LABEL_TRACKING.sp)
     val measured = values.map { item ->
         val reserve = item.reserve?.takeIf { it.isNotBlank() }
-        val reserveText = reserve ?: item.value
+        val reserveText = if (clean) item.value else (reserve ?: item.value)
         val valueWidth = with(density) { measurer.measure(reserveText, valueStyle, maxLines = 1).size.width.toDp().value }
         val labelWidth = with(density) { measurer.measure(item.label, labelStyle, maxLines = 1).size.width.toDp().value }
         val icons = (if (item.valueIcon != null) 20f else 0f) + (if (item.badgeIcon != null) 14f else 0f)
@@ -150,7 +150,7 @@ fun MonitorCameraValues(values: List<MonitorValue>, enabled: Boolean, portrait: 
         val rowWidths = if (clean) singleWidth else intrinsic
         val gap = if (grid) 14f else {
             val g = (maxWidth.value - centerReserveDp - rowWidths.sum()) / (values.size - 1).coerceAtLeast(1)
-            if (clean) g.coerceIn(8f, 18f) else g.coerceIn(16f, 34f)
+            if (clean) g.coerceIn(6f, 16f) else g.coerceIn(16f, 34f)
         }
         Column(verticalArrangement = Arrangement.spacedBy(if (grid) 10.dp else 8.dp)) {
             values.chunked(columnCount).forEachIndexed { rowIndex, row ->
@@ -175,7 +175,7 @@ fun MonitorCameraValues(values: List<MonitorValue>, enabled: Boolean, portrait: 
                             }
                         }
                         if (centerReserveDp > 0f) Box(Modifier.width(centerReserveDp.dp))
-                        Box(Modifier.weight(1f).padding(end = (LiveChromeMetrics.ZOOM_CHIP_DP - 4f).dp),
+                        Box(Modifier.weight(1f).padding(end = (LiveChromeMetrics.ZOOM_CHIP_DP + 12f).dp),
                             contentAlignment = Alignment.CenterEnd) {
                             Row(horizontalArrangement = Arrangement.spacedBy(gap.dp)) {
                                 row.drop(half).forEachIndexed { column, item ->
