@@ -3390,6 +3390,9 @@ class PocketCameraSession(
     val isFeedRecovering: Boolean
         get() = feedRecoveryJob != null
 
+    /** Video arrival bitrate over the retained window, in bits per second; 0 when stale or offline. */
+    val linkBitrateBps: Int get() = datalink?.videoBitrateBps ?: 0
+
     fun setShootingMode(raw: Int) {
         // Return the old mode to Auto before leaving it; the camera keeps Manual per mode.
         unlockAutoExposure()

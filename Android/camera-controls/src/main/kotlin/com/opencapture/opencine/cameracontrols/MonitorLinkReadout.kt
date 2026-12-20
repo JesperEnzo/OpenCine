@@ -34,6 +34,8 @@ data class MonitorLinkObservation(
      * freshness and recovery with [CameraLinkHealthScorer].
      */
     val linkBars: Int? = null,
+    /** Video arrival bitrate over the retained window, in bits per second; 0 when stale. */
+    val bitrateBps: Int = 0,
 )
 
 /**
@@ -52,6 +54,12 @@ class MonitorLinkMeter {
     var label: String by mutableStateOf(IDLE)
         private set
     var bars: Int by mutableIntStateOf(0)
+        private set
+    /** Arrival bitrate formatted for the HUD; "--" while stale. */
+    var bitrateLabel: String by mutableStateOf("--")
+        private set
+    /** Delivery health word mapped from the scored signal bars; "--" while idle. */
+    var healthLabel: String by mutableStateOf("--")
         private set
 
     /** The picture counter was replaced: the next tick measures from zero. */
@@ -84,6 +92,16 @@ class MonitorLinkMeter {
         )).linkHealthScore)
         // A held frame is not a delivered one: no bars beside the held-frame badge.
         bars = if (observation.sessionRecovering) 0 else scored
+        bitrateLabel = if (observation.bitrateBps > 0)
+            String.format(java.util.Locale.US, "%.1fM", observation.bitrateBps / 1_000_000.0) else "--"
+        healthLabel = when {
+            observation.sessionRecovering -> "--"
+            observation.feedRecovering -> "恢复中"
+            measured <= 0.0 -> "--"
+            scored >= 3 -> "良好"
+            scored == 2 -> "一般"
+            else -> "较差"
+        }
     }
 
     companion object {

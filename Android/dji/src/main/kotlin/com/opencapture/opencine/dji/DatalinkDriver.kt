@@ -305,6 +305,7 @@ class DatalinkDriver(
     private var depacketizer = 0L
     private val inboundLogs = AtomicInteger(0)
     private val rawVideoPackets = AtomicInteger(0)
+    private val bitrateMeter = VideoBitrateMeter()
     private val leftoverVideoPackets = AtomicInteger(0)
     private val loggedLeftoverGop = AtomicBoolean(false)
     private val lastVideoElapsed = AtomicLong(0)
@@ -333,6 +334,8 @@ class DatalinkDriver(
     private val admission = CompressedAccessUnitAdmission()
 
     val videoPackets: Int get() = rawVideoPackets.get()
+    /** Arrival bitrate of the retained video window, in bits per second; 0 when stale. */
+    val videoBitrateBps: Int get() = bitrateMeter.bps
     val droppedIncomplete: Int
         get() = if (depacketizer != 0L && DjiNative.isAvailable) DjiNative.depacketizerDropped(depacketizer) else 0
     val pendingAccessUnits: Int get() = admission.pendingCount
@@ -385,6 +388,7 @@ class DatalinkDriver(
         rawVideoPackets.set(0)
         leftoverVideoPackets.set(0)
         lastIncompleteDropped.set(0)
+        bitrateMeter.reset()
         lastVideoElapsed.set(0)
         lastStatusElapsed.set(0)
         lastAccessUnitElapsed.set(0)
@@ -1232,6 +1236,7 @@ class DatalinkDriver(
             }
         }
         if (datagram.size > 20 && datagram[6] == 0x02.toByte()) {
+            bitrateMeter.record(datagram.size)
             if (!liveViewEnabled) {
                 recordIngress(FeedIngressMetrics.Event.VideoGateDrop, ingressEpoch)
                 val dropped = leftoverVideoPackets.incrementAndGet()

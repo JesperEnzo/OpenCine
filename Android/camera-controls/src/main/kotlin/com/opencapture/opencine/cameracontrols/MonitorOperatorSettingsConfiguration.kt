@@ -219,6 +219,8 @@ public class MonitorSettingsControlsSource(
     public val teleprompter: (() -> Unit)? = null,
     /** Opens the RC Plus custom/shoulder-button binding panel; null leaves the row out. */
     public val rcBinding: (() -> Unit)? = null,
+    /** Opens the link-stats (bitrate / FPS / health) display preferences panel; null leaves the row out. */
+    public val linkStats: (() -> Unit)? = null,
 ) {
     /** The declared auto-rotate, else the flat pair, else none. */
     public val autoRotateRow: MonitorSettingsAutoRotate?
@@ -694,6 +696,13 @@ internal fun SettingsControls(source: MonitorSettingsControlsSource, feedback: (
         MonitorSettingsRowCard("遥控器") {
             MonitorSettingsInlineRow("自定义 / 肩键绑定", null, showTopDivider = false) {
                 MonitorSettingsActionPill("配置", onClick = open, modifier = Modifier.testTag("settings.controls.rcBinding"))
+            }
+        }
+    }
+    source.linkStats?.let { open ->
+        MonitorSettingsRowCard("链路指标") {
+            MonitorSettingsInlineRow("码率 / 帧率 / 健康度显示", null, showTopDivider = false) {
+                MonitorSettingsActionPill("配置", onClick = open, modifier = Modifier.testTag("settings.controls.linkStats"))
             }
         }
     }

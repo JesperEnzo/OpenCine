@@ -5,7 +5,9 @@ import android.content.Context
 import android.content.pm.PackageManager
 import android.util.Log
 import android.view.Surface
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
@@ -23,6 +25,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.dp
+import androidx.compose.material3.Text
+import com.opencapture.monitorui.MonitorPalette
+import com.opencapture.monitorui.MonitorType
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
@@ -30,6 +35,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.opencapture.monitorui.LiveStreamOverlayPlacement
 import com.opencapture.monitorui.isRunning
 import com.opencapture.monitorui.monitorChromeHidden
+import com.opencapture.opencine.cameracontrols.MonitorLinkMeter
 import com.opencapture.opencine.cameracontrols.MonitorSettingsLiveStreamSource
 import com.opencapture.monitorui.livestream.LiveStreamMonitorControls
 import com.opencapture.monitorui.livestream.LiveStreamRootPill
@@ -226,6 +232,35 @@ fun MonitorLiveFeedScope.LiveStreamOverlay(coordinator: LiveStreamCoordinator, h
     val anchor = LiveStreamOverlayPlacement.anchor(layout.topDeck, layout.viewportWidth, layout.safeTop, layout.safeTrailing)
     LiveStreamOverlay(coordinator, Modifier.offset(0.dp, anchor.y.dp)
         .size(anchor.x.coerceAtLeast(0f).dp, (layout.viewportHeight - anchor.y).coerceAtLeast(0f).dp), hidden, teleprompter)
+}
+
+/**
+ * Link bitrate / FPS / health readout, hanging under the trailing end of the status row.
+ * The app passes [visible] false in clean view or when the operator turns the stats off.
+ */
+@Composable
+fun MonitorLiveFeedScope.LinkStatsOverlay(visible: Boolean, modifier: Modifier = Modifier) {
+    if (!visible) return
+    val layout = geometry.layout
+    val anchor = LiveStreamOverlayPlacement.anchor(layout.topDeck, layout.viewportWidth, layout.safeTop, layout.safeTrailing)
+    val healthColor = when (link.healthLabel) {
+        "良好" -> MonitorPalette.text
+        "一般" -> MonitorPalette.digitalCrop
+        "较差" -> MonitorPalette.recording
+        else -> MonitorPalette.muted
+    }
+    Box(modifier.offset(0.dp, anchor.y.dp)
+        .size(anchor.x.coerceAtLeast(0f).dp, (layout.viewportHeight - anchor.y).coerceAtLeast(0f).dp)) {
+        Row(
+            Modifier.align(Alignment.TopEnd),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(link.bitrateLabel, style = MonitorType.text(11f), color = MonitorPalette.secondary)
+            Text(MonitorLinkMeter.compactFPS(link.label), style = MonitorType.text(11f), color = MonitorPalette.text)
+            Text(link.healthLabel, style = MonitorType.text(11f), color = healthColor)
+        }
+    }
 }
 
 /**

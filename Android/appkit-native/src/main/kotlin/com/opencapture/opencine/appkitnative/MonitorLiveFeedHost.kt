@@ -221,6 +221,8 @@ fun rememberMonitorBackdropFeed(identity: Any, enabled: Boolean = true): Monitor
  */
 interface MonitorLiveFeedSource<F : Any> {
     val decoder: HevcDecoder
+    /** Video arrival bitrate over the retained window, in bits per second; 0 when stale or offline. */
+    val linkBitrateBps: Int get() = 0
     /** The connected camera, else the session: the scope, preview and backdrop source identity. */
     val pictureIdentity: Any
     /** Current integration-owned connection; unknown sources refuse bitmap readback until supplied. */
@@ -379,6 +381,7 @@ private fun <F : Any> MonitorLiveFeedBody(
             lastPresentedAtMillis = decoder.lastPresentedAt,
             feedRecovering = source.isFeedRecovering,
             sessionRecovering = source.recoveryState.value.isRecovering,
+            bitrateBps = source.linkBitrateBps,
         )
     }
 
